@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Reset password · Recipe Vault</title>
+<style>
+:root{color-scheme:dark;--bg:#121212;--panel:#202020;--line:#45413d;--gold:#e4b17b;--muted:#b6b2ae}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:#f5f2ee;font:16px/1.55 system-ui,sans-serif}
+header,main{max-width:540px;margin:auto;padding:20px}header{font-size:22px;font-weight:800;color:var(--gold);border-bottom:1px solid var(--line)}main{padding-top:48px}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.2;margin:0 0 16px}p{color:var(--muted)}.panel{border:1px solid var(--line);background:var(--panel);padding:24px;border-radius:18px}
+label{display:block;margin-top:16px;font-weight:600}input,button{width:100%;font:inherit;border-radius:9px;padding:11px 13px}input{margin-top:7px;background:#161616;color:inherit;border:1px solid var(--line)}button{background:var(--gold);color:#17120c;border:0;font-weight:750;cursor:pointer;margin-top:20px}button:disabled{opacity:.55;cursor:wait}a{color:var(--gold)}[hidden]{display:none!important}.error{color:#ffb6a5}.success{color:#a2d3af}#status{overflow-wrap:anywhere}
+</style></head><body>
+<header>◈ Recipe Vault</header>
+<main><h1 id="heading">Reset administrator password</h1>
+<div class="panel">
+<form id="request">
+<p>Enter the email address of your existing administrator account. Supabase will send a secure recovery link.</p>
+<label for="email">Administrator email</label><input id="email" type="email" autocomplete="email" required>
+<button id="send" type="submit">Send recovery email</button>
+</form>
+<form id="change" hidden>
+<p>Choose a new password. This page changes your password only; it does not modify your account permissions or recipes.</p>
+<label for="pass">New password</label><input id="pass" type="password" minlength="8" autocomplete="new-password" required>
+<label for="confirm">Confirm new password</label><input id="confirm" type="password" minlength="8" autocomplete="new-password" required>
+<button id="save" type="submit">Set new password</button>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<a id="back" href="./">Return to Recipe Vault</a>
+</div></main>
+<script src="config.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cfg=window.RV_CONFIG||{};
+const destination='https://doctorgammaray-alt.github.io/recipe-vault/reset.html';
+const rawHash=new URLSearchParams(location.hash.slice(1));
+const query=new URLSearchParams(location.search);
+let recoveryToken=rawHash.get('type')==='recovery'?rawHash.get('access_token'):null;
+let recoveryError=rawHash.has('error')||query.has('error');
+let alternateFlow=query.has('code')||query.has('token_hash')||rawHash.has('code');
+if(location.hash||location.search)history.replaceState(null,'',location.pathname);
+function message(t,kind=''){ $('status').textContent=t; $('status').className=kind }
+function ready(){
+ try{
+ const u=new URL(cfg.url);
+ return u.protocol==='https:'&&typeof cfg.key==='string'&&cfg.key.length>15;
+ }catch(e){return false}
+}
+async function auth(path,method,body,token){
+ const headers={'apikey':cfg.key,'Content-Type':'application/json'};
+ if(token)headers.Authorization='Bearer '+token;
+ else if(!cfg.key.startsWith('sb_publishable_'))headers.Authorization='Bearer '+cfg.key;
+ const res=await fetch(cfg.url.replace(/\/$/,'')+'/auth/v1'+path,{method,headers,body:JSON.stringify(body),cache:'no-store',referrerPolicy:'no-referrer'});
+ if(!res.ok){
+ let error={};try{error=await res.json()}catch{}
+ if(res.status===429)throw new Error('Too many requests. Wait before trying again.');
+ if(res.status===401||res.status===403)throw new Error('Your recovery session is invalid or expired. Request a fresh recovery email.');
+ throw new Error(error.msg||error.message||error.error_description||error.error||'Supabase could not complete the request.');
+ }
+}
+if(!ready()){
+ $('send').disabled=true; $('save').disabled=true;
+ message('The existing config.js could not be loaded. Upload this page beside index.html and config.js in your Recipe Vault repository.','error');
+}else if(recoveryToken&&!recoveryError){
+ $('request').hidden=true;$('change').hidden=false;$('heading').textContent='Choose a new password';
+}else if(recoveryError||alternateFlow){
+ message('This link cannot be used here. Request a new recovery email using this page.','error');
+}
+$('request').addEventListener('submit',async e=>{
+ e.preventDefault();if(!ready())return;
+ $('send').disabled=true;message('Sending recovery email…');
+ try{
+ await auth('/recover?redirect_to='+encodeURIComponent(destination),'POST',{email:$('email').value.trim()});
+ message('If the email belongs to an existing account, a recovery email will arrive. Open the newest link to choose your new password.','success');
+ }catch(e){message(e.message||'Could not send the recovery email.','error')}
+ finally{$('send').disabled=false}
+});
+$('change').addEventListener('submit',async e=>{
+ e.preventDefault();if(!recoveryToken||!ready())return;
+ const password=$('pass').value;
+ if(password.length<8){message('Use at least 8 characters; a longer unique password is recommended.','error');return}
+ if(password!==$('confirm').value){message('Passwords do not match.','error');return}
+ $('save').disabled=true;message('Updating your password…');
+ try {
+ await auth('/user','PUT',{password},recoveryToken);
+ recoveryToken=null;$('pass').value='';$('confirm').value='';$('change').hidden=true;
+ $('heading').textContent='Password updated';
+ message('Success. Return to Recipe Vault and sign in as Admin with your new password.','success');
+ }catch(e){message(e.message||'Could not update the password.','error')}
+ finally{$('save').disabled=false}
+});
+</script></body></html>
