@@ -1,7 +1,72 @@
 /* Display-only localization; original recipe IDs, data, unit values and private workspace are unchanged. */
 (()=>{
 'use strict';
-const rows=`Home|Početna|Ana sayfa|Start
+const rows=`Smart Substitution Engine|Pametne zamjene sastojaka|Akıllı malzeme alternatifleri|Intelligenter Zutatenersatz
+Find an alternative based on the actual recipe, ingredient role and your preferences.|Pronađite zamjenu prema receptu, ulozi sastojka i vašim željama.|Tarife, malzemenin işlevine ve tercihlerinize göre alternatif bulun.|Finde einen Ersatz passend zum Rezept, zur Funktion der Zutat und deinen Vorlieben.
+Choose what to replace|Odaberite šta želite zamijeniti|Değiştirmek istediğinizi seçin|Wähle, was ersetzt werden soll
+Search recipes|Pretraži recepte|Tarifleri ara|Rezepte suchen
+Choose a recipe…|Odaberite recept…|Bir tarif seçin…|Rezept auswählen…
+Other recipe / standalone ingredient|Drugi recept / pojedinačni sastojak|Başka tarif / tek malzeme|Anderes Rezept / einzelne Zutat
+Ingredient to replace|Sastojak za zamjenu|Değiştirilecek malzeme|Zu ersetzende Zutat
+Recipe context|Vrsta recepta|Tarif bağlamı|Rezeptkontext
+Replacement form|Oblik zamjene|Alternatifin formu|Form des Ersatzes
+Replacement preference|Željena zamjena|Alternatif tercihi|Ersatzpräferenz
+Any form|Bilo koji oblik|Herhangi bir form|Beliebige Form
+Any dry form|Bilo koji suhi oblik|Herhangi bir kuru form|Beliebige trockene Form
+Powder|Prah|Toz|Pulver
+Granulated|Granulirano|Granül|Granulat
+Dry / flakes|Suho / pahuljice|Kuru / pul|Trocken / Flocken
+Liquid|Tečno|Sıvı|Flüssig
+Paste / purée|Pasta / pire|Ezme / püre|Paste / Püree
+Solid / pieces|Čvrsto / komadi|Katı / parçalar|Fest / Stücke
+Fresh|Svježe|Taze|Frisch
+Closest culinary result|Najsličniji rezultat|En yakın mutfak sonucu|Ähnlichstes Kochergebnis
+Sweetness alternative (check product label)|Alternativa za slatkoću (provjerite deklaraciju)|Tatlandırma alternatifi (etiketi kontrol edin)|Alternative zum Süßen (Etikett prüfen)
+Change texture|Promjena teksture|Dokuyu değiştir|Textur ändern
+Different flavor|Drugačiji okus|Farklı lezzet|Anderer Geschmack
+Plant-based candidate|Biljna alternativa|Bitkisel alternatif|Pflanzliche Alternative
+No dairy ingredients expected|Bez očekivanih mliječnih sastojaka|Süt içeriği beklenmeyen alternatif|Voraussichtlich ohne Milchbestandteile
+No egg ingredients expected|Bez očekivanih sastojaka jaja|Yumurta içeriği beklenmeyen alternatif|Voraussichtlich ohne Eibestandteile
+Gluten-free candidate (check label)|Moguća bezglutenska zamjena (provjerite deklaraciju)|Glütensiz aday (etiketi kontrol edin)|Möglicherweise glutenfrei (Etikett prüfen)
+Everyday ingredient|Uobičajeni sastojak|Günlük malzeme|Alltägliche Zutat
+Only ingredients already in my pantry|Samo sastojci iz moje ostave|Sadece kilerimdeki malzemeler|Nur Zutaten aus meinem Vorrat
+Find alternatives|Pronađi zamjene|Alternatifleri bul|Alternativen finden
+Reset filters|Poništi filtere|Filtreleri sıfırla|Filter zurücksetzen
+Replacing|Zamjena za|Yerine|Ersatz für
+Original amount|Originalna količina|Orijinal miktar|Ursprüngliche Menge
+matching alternatives|odgovarajućih zamjena|eşleşen alternatif|passende Alternativen
+before filters|prije filtriranja|filtrelerden önce|vor dem Filtern
+Alternative|Zamjena|Alternatif|Alternative
+Closest match|Najsličnija zamjena|En yakın alternatif|Ähnlichster Ersatz
+Recipe adjustment|Prilagodba recepta|Tarif uyarlaması|Rezeptanpassung
+Reformulation required|Potrebna nova formulacija|Yeni tarif formülü gerekli|Rezepturänderung erforderlich
+In your pantry|U vašoj ostavi|Kilerinizde|In deinem Vorrat
+Check product label|Provjerite deklaraciju|Ürün etiketini kontrol edin|Produktetikett prüfen
+Comparable amount (review first)|Slična količina (prvo provjerite)|Benzer miktar (önce kontrol edin)|Vergleichbare Menge (zuerst prüfen)
+Quantity: review the recipe or product instructions; no automatic conversion.|Količina: provjerite recept ili upute proizvoda; nema automatske konverzije.|Miktar: tarifi veya ürün talimatlarını kontrol edin; otomatik dönüşüm yok.|Menge: Rezept oder Produktanleitung prüfen; keine automatische Umrechnung.
+Review in Recipe Studio|Pregledaj u studiju za recepte|Tarif stüdyosunda incele|Im Rezeptstudio prüfen
+Choose a recipe and ingredient to see alternatives.|Odaberite recept i sastojak za prikaz zamjena.|Alternatifleri görmek için tarif ve malzeme seçin.|Wähle Rezept und Zutat, um Alternativen zu sehen.
+No reviewed alternatives match all selected preferences. Try a broader filter or the context that best fits this ingredient’s role.|Nema pregledanih zamjena za sve odabrane želje. Proširite filter ili promijenite vrstu recepta.|Tüm tercihleri karşılayan incelenmiş alternatif yok. Filtreyi genişletin veya malzemenin işlevine uygun bağlamı seçin.|Keine geprüften Alternativen erfüllen alle Präferenzen. Erweitere den Filter oder wähle den passenden Kontext.
+No reviewed substitution family for this ingredient. Try a different ingredient or use Recipe Studio to develop a variation.|Nema pregledane grupe zamjena za ovaj sastojak. Odaberite drugi sastojak ili koristite studio za recepte.|Bu malzeme için incelenmiş alternatif grubu yok. Başka malzeme seçin veya tarif stüdyosunu kullanın.|Keine geprüfte Ersatzgruppe für diese Zutat. Wähle eine andere Zutat oder nutze das Rezeptstudio.
+Brownies and blondies|Brownies i blondies|Brownie ve blondie|Brownies und Blondies
+Cookies and bars|Keksi i pločice|Kurabiyeler ve barlar|Kekse und Riegel
+Cakes and muffins|Kolači i muffini|Kekler ve muffinler|Kuchen und Muffins
+Pancakes and waffles|Palačinke i vafli|Pankek ve waffle|Pfannkuchen und Waffeln
+Bread and dough|Hljeb i tijesto|Ekmek ve hamur|Brot und Teig
+Crust / crumb base|Kora / podloga od keksa|Taban / bisküvi tabanı|Kruste / Keksboden
+Frosting, ganache or drizzle|Glazura, ganache ili preljev|Krema, ganaj veya sos|Glasur, Ganache oder Topping
+Meringue / whipped foam|Meringa / tučena pjena|Beze / çırpılmış köpük|Baiser / aufgeschlagener Schaum
+Caramel / cooked sugar|Karamela / kuhani šećer|Karamel / pişmiş şeker|Karamell / gekochter Zucker
+Custard or curd|Krema od jaja ili curd|Yumurtalı krema veya curd|Eiercreme oder Curd
+Drinks and smoothies|Napitci i smoothieji|İçecek ve smoothie|Getränke und Smoothies
+Frozen desserts|Zamrznuti deserti|Dondurulmuş tatlılar|Gefrorene Desserts
+Other desserts|Ostali deserti|Diğer tatlılar|Andere Desserts
+Cooked sauce|Kuhani umak|Pişmiş sos|Gekochte Sauce
+Cold sauce / dip|Hladni umak|Soğuk sos / dip|Kalte Sauce / Dip
+Savory meals|Slana jela|Tuzlu yemekler|Herzhafte Gerichte
+Rice dishes|Jela od riže|Pirinç yemekleri|Reisgerichte
+General cooking|Opće kuhanje|Genel yemek yapımı|Allgemeines Kochen
+Home|Početna|Ana sayfa|Start
 Recipes|Recepti|Tarifler|Rezepte
 Cooking|Kuhanje|Pişirme|Kochen
 Shopping|Kupovina|Alışveriş|Einkaufen

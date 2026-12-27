@@ -370,6 +370,81 @@ loadPublishedPack(data.lang);
 setInterval(sendExpiryNotice,60000);
 sendExpiryNotice();
 
+/* Smart substitutions: local, recipe-aware suggestions; no writes until an explicit Studio save. */
+const SS=window.RV_SUBS;
+let ss={recipe:'',index:0,search:'',custom:'',context:'auto',form:'any',goal:'similar',pantryOnly:false};
+let ssLast=null;
+const ssRecipeList=()=>all();
+function ssReset(id='',ingredient=''){ss={recipe:id,index:0,search:'',custom:ingredient,context:'auto',form:'any',goal:'similar',pantryOnly:false};ssLast=null}
+function ssRecipeOptions(){let needle=ss.search.trim().toLowerCase(),rs=ssRecipeList().filter(r=>!needle||[r.name,tx(r.name),r.category,tx(r.category)].some(x=>String(x||'').toLowerCase().includes(needle)));let chosen=by(ss.recipe);if(chosen&&!rs.some(r=>String(r.id)===ss.recipe))rs.unshift(chosen);return '<option value=""'+(!ss.recipe?' selected':'')+'>'+E('Choose a recipe…')+'</option><option value="__generic"'+(ss.recipe==='__generic'?' selected':'')+'>'+E('Other recipe / standalone ingredient')+'</option>'+rs.map(r=>'<option value="'+E(r.id)+'"'+(String(r.id)===ss.recipe?' selected':'')+'>'+E(r.name)+'</option>').join('')}
+const ssPantry=()=>[...data.pantry.map(x=>x.name),...Object.entries(owned||{}).filter(([k,v])=>v).map(([k])=>k)];
+const ssOptions=(label,key,opts,val,id)=>'<label>'+E(label)+'<select id="vp-ss-'+id+'" name="'+E(key)+'">'+opts.map(([v,t])=>'<option value="'+E(v)+'"'+(String(val)===String(v)?' selected':'')+'>'+E(t)+'</option>').join('')+'</select></label>';
+const ssFit={close:'Closest match',adapt:'Recipe adjustment',rework:'Reformulation required'};
+function ssSelection(){let r=by(ss.recipe),i=r?ing(r)[ss.index]:null;return {r,i,ingredient:i?.name||((ss.recipe==='__generic'||(r&&!ing(r).length))?ss.custom.trim():'')}}
+function ssGet(){let {r,ingredient}=ssSelection();return ingredient?SS.rank({ingredient,recipe:r,context:ss.context,form:ss.form,goal:ss.goal,pantry:ssPantry(),pantryOnly:ss.pantryOnly}):null}
+function ssResultHTML(){
+ let {r,i,ingredient}=ssSelection(),result=ssGet();ssLast=result;
+ if(!ingredient)return blank('Choose a recipe and ingredient to see alternatives.');
+ if(!result?.family)return blank('No reviewed substitution family for this ingredient. Try a different ingredient or use Recipe Studio to develop a variation.');
+ let cnt=result.results.length;
+ let heading='<div class="vp-ss-summary"><div><small>'+E('Replacing')+'</small><h2>'+E(ingredient)+'</h2>'+(i?'<p>'+E('Original amount')+': '+E(fmt(i.q)+' '+i.unit)+'</p>':'')+'</div><div class="vp-ss-role"><strong>'+E(SS.contexts[result.context]||result.context)+'</strong><p>'+E(result.family.role)+'</p></div></div><p class="vp-note">'+E(result.advice)+'</p><div class="vp-ss-count"><strong>'+cnt+' '+E('matching alternatives')+'</strong><small>'+result.allCount+' '+E('before filters')+'</small></div>';
+ if(!cnt)return heading+blank('No reviewed alternatives match all selected preferences. Try a broader filter or the context that best fits this ingredient’s role.');
+ return heading+'<div class="vp-ss-results">'+result.results.map((x,j)=>{
+ let reference=/^(?:same |the same |equivalent |comparable |recipe (?:developed|designed|formulated)|separate recipe)/i.test(x.name);
+ // Only offer amounts for carefully flagged close matches, never infer conversions.
+ let same=!!(i&&x.same&&x.fit==='close'&&/^(g|kg|ml|l)$/i.test(i.unit)&&!reference);
+ let eq=same?E('Comparable amount (review first)')+': '+E(fmt(i.q)+' '+i.unit):E('Quantity: review the recipe or product instructions; no automatic conversion.');
+ return '<article class="vp-card vp-ss-item"><div class="vp-ss-item-top"><div><small>'+E('Alternative')+' '+(j+1)+'</small><h3>'+E(x.name)+'</h3></div><span class="vp-ss-fit '+E(x.fit)+'">'+E(ssFit[x.fit])+'</span></div><div class="vp-flex"><span class="vp-chip">'+E(SS.formLabels[x.form])+'</span>'+(x.pantry?'<span class="vp-chip">'+E('In your pantry')+'</span>':'')+(x.label?'<span class="vp-chip">'+E('Check product label')+'</span>':'')+'</div><p>'+E(x.note)+'</p><small class="vp-ss-quantity">'+eq+'</small>'+(r&&i&&!reference&&x.form!=='none'?btn('Review in Recipe Studio','smartApply:'+x.index,'class="vp-ss-apply"'):'')+'</article>'
+ }).join('')+'</div><p class="vp-meta">'+E('Suggestions are culinary starting points, not tested versions of every recipe. Check the full ingredient label, allergens and suitability; no dietary or nutrition equivalence is guaranteed.')+'</p>'
+}
+if(SS){
+ substitute=function(){
+ let {r,i}=ssSelection();
+ let ingredientOptions=r?ing(r).map((x,j)=>[j,x.name+' · '+fmt(x.q)+' '+x.unit]):[];
+ let contextText=SS.contexts[SS.classify(r,i?.name||ss.custom)];
+ let preferences=ssOptions('Recipe context','context',[['auto','Automatic: '+contextText],...Object.entries(SS.contexts)],ss.context,'context')+ssOptions('Replacement form','form',[['any','Any form'],['dry-any','Any dry form'],...Object.entries(SS.formLabels).filter(([k])=>k!=='none')],ss.form,'form')+ssOptions('Replacement preference','goal',Object.entries(SS.goalLabels),ss.goal,'goal')+'<label class="vp-ss-check"><input id="vp-ss-pantry" type="checkbox" name="pantryOnly" '+(ss.pantryOnly?'checked':'')+'> '+E('Only ingredients already in my pantry')+'</label>';
+ return title('Smart Substitution Engine','Find an alternative based on the actual recipe, ingredient role and your preferences.')+'<div class="vp-ss-layout">'+card('<h3>'+E('Choose what to replace')+'</h3><form class="vp-form" data-vform="smartSub"><label>'+E('Search recipes')+'<input id="vp-ss-search" type="search" autocomplete="off" placeholder="Brownies, cake, sauce…" value="'+E(ss.search)+'"></label><label>'+E('Recipe')+'<select id="vp-ss-recipe" name="recipe">'+ssRecipeOptions()+'</select></label>'+(r&&ing(r).length?ssOptions('Ingredient to replace','index',ingredientOptions,ss.index,'index'):(ss.recipe==='__generic'||r)?(r?'<p class="vp-meta">'+E('This recipe has no listed ingredients. Enter the ingredient manually.')+'</p>':'')+'<label>'+E('Ingredient to replace')+'<input id="vp-ss-custom" name="custom" placeholder="e.g. sugar, flour, milk" value="'+E(ss.custom)+'" required></label>':'')+'<div class="vp-ss-filters">'+preferences+'</div><button class="primary" type="submit">'+E('Find alternatives')+'</button>'+btn('Reset filters','smartReset')+'</form>'+(r?'<div class="vp-ss-recipe">'+photo(r)+'<strong>'+E(r.name)+'</strong><small>'+E(displayCategory(r))+' · '+ing(r).length+' '+E('ingredients')+'</small></div>':''), 'vp-ss-controls')+'<section id="vp-ss-results" aria-live="polite">'+ssResultHTML()+'</section></div>'
+ };
+ const smartPreviousAction=action;
+ action=async function(s){
+   let [a,...p]=s.split(':'),v=p.join(':');
+   if(a==='subRecipe'){let r=by(v);if(!r)return;ssReset(String(r.id));closeDetail();close();showSection('cooking','substitute');return}
+   if(a==='encySub'||a==='findSub'){ssReset('__generic',v);closeDetail();close();showSection('cooking','substitute');return}
+   if(a==='smartReset'){ss.context='auto';ss.form='any';ss.goal='similar';ss.pantryOnly=false;draw();return}
+   if(a==='smartApply'){
+    let {r,i}=ssSelection(),result=ssGet(),x=result?.results.find(y=>y.index===Number(v));
+    if(!r||!i||!x)throw Error('Choose a recipe and a replacement first.');
+    recipeChoice=String(r.id);close();showSection('cooking','studio');
+    let ff=content.querySelector('[data-vform="saveVersion"]');if(!ff)throw Error('Recipe Studio is unavailable.');
+    let same=x.same&&x.fit==='close'&&/^(g|kg|ml|l)$/i.test(i.unit);
+    let list=ing(r).map((y,k)=>k===ss.index?{...y,name:x.name,q:x.same&&same?y.q:''}:y);
+    ff.elements.ingredients.value=ingredientText(list);
+    ff.elements.name.value=r.name+' · '+x.name+' variation';
+    ff.elements.note.value='Considering '+i.name+' → '+x.name+'. '+x.note+' '+result.advice+' Original quantity: '+i.q+' '+i.unit+'. Review ingredient amount, unit and every affected preparation instruction before saving.';
+    notify(same?'Replacement loaded. Review the original quantity and method before saving.':'Replacement draft loaded. Enter the appropriate amount and review the method before saving.');
+    ff.elements.ingredients.focus();return
+   }
+   await smartPreviousAction(s)
+ };
+ const smartPreviousSubmit=submit;
+ submit=async function(a,f){
+  if(a!=='smartSub')return smartPreviousSubmit(a,f);
+  ss.recipe=f.recipe||'';ss.index=Math.max(0,Number(f.index)||0);ss.custom=f.custom??ss.custom;ss.context=f.context||'auto';ss.form=f.form||'any';ss.goal=f.goal||'similar';ss.pantryOnly=!!f.pantryOnly;draw()
+ };
+ document.addEventListener('input',e=>{
+  if(section!=='cooking'||sub!=='substitute')return;
+  if(e.target.id==='vp-ss-search'){ss.search=e.target.value;let sel=$p('ss-recipe');if(sel){sel.innerHTML=ssRecipeOptions();L?.refresh()}}
+  if(e.target.id==='vp-ss-custom')ss.custom=e.target.value;
+ });
+ document.addEventListener('change',e=>{
+  if(section!=='cooking'||sub!=='substitute')return;
+  let id=e.target.id,value=e.target.value;
+  if(id==='vp-ss-recipe'){ss.recipe=value;ss.index=0;ss.custom='';ss.context='auto';draw()}
+  else if(id==='vp-ss-index'){ss.index=Number(value);ss.context='auto';draw()}
+  else if(id==='vp-ss-context'||id==='vp-ss-form'||id==='vp-ss-goal'||id==='vp-ss-pantry'){let k=id.slice(6);if(k==='pantry')ss.pantryOnly=e.target.checked;else ss[k]=value;let out=$p('ss-results');if(out){out.innerHTML=ssResultHTML();L?.refresh()}}
+ });
+}
+
 document.addEventListener('click',e=>{let b=e.target.closest('[data-vact]');if(!b)return;e.preventDefault();Promise.resolve(action(b.dataset.vact)).catch(x=>notify(x.message))});
 document.addEventListener('submit',e=>{let f=e.target;if(!f.matches('[data-vform]'))return;e.preventDefault();let o=Object.fromEntries(new FormData(f));Promise.resolve(submit(f.dataset.vform,o)).catch(e=>notify(e.message))});
 document.addEventListener('input',e=>{if(e.target.id==='vp-sub-query'){$p('sub-results').innerHTML=subResults(e.target.value)}else if(e.target.id==='vp-ency-query'){$p('ency-results').innerHTML=encyList(e.target.value)}});
