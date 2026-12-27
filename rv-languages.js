@@ -1,0 +1,745 @@
+/* Display-only localization; original recipe IDs, data, unit values and private workspace are unchanged. */
+(()=>{
+'use strict';
+const rows=`Home|Početna|Ana sayfa|Start
+Recipes|Recepti|Tarifler|Rezepte
+Cooking|Kuhanje|Pişirme|Kochen
+Shopping|Kupovina|Alışveriş|Einkaufen
+My kitchen|Moja kuhinja|Mutfağım|Meine Küche
+Settings|Postavke|Ayarlar|Einstellungen
+Smart Pantry|Pametna ostava|Akıllı kiler|Intelligente Vorratskammer
+My Pantry|Moja ostava|Kilerim|Mein Vorrat
+Recipe Studio|Studio za recepte|Tarif stüdyosu|Rezeptstudio
+Recipe Roulette|Rulet recepata|Tarif ruleti|Rezeptroulette
+Substitutions|Zamjene|Alternatifler|Alternativen
+Ingredient substitution|Zamjena sastojaka|Malzeme alternatifleri|Zutaten ersetzen
+Baking troubleshooter|Pomoć pri pečenju|Pişirme sorunları|Backprobleme lösen
+AI Recipe Creator|AI kreator recepata|AI tarif oluşturucu|KI-Rezeptersteller
+Ingredient encyclopedia|Enciklopedija sastojaka|Malzeme ansiklopedisi|Zutatenlexikon
+Recipe importer|Uvoz recepata|Tarif içe aktarma|Rezeptimport
+Universal recipe importer|Univerzalni uvoz recepata|Evrensel tarif içe aktarma|Universeller Rezeptimport
+Supplement Vault|Dodaci prehrani|Takviye arşivi|Supplement-Archiv
+Recipe costs|Troškovi recepata|Tarif maliyetleri|Rezeptkosten
+Shopping optimizer|Optimizacija kupovine|Alışveriş optimizasyonu|Einkaufsoptimierung
+Smart shopping optimizer|Pametna optimizacija kupovine|Akıllı alışveriş optimizasyonu|Intelligente Einkaufsoptimierung
+Grocery prices|Cijene namirnica|Market fiyatları|Lebensmittelpreise
+Meal prep calendar|Kalendar pripreme obroka|Yemek hazırlık takvimi|Meal-Prep-Kalender
+Fridge & freezer|Frižider i zamrzivač|Buzdolabı ve dondurucu|Kühl- und Gefrierschrank
+Expiry reminders|Podsjetnici na rok trajanja|Son kullanma hatırlatıcıları|Ablauferinnerungen
+Collections|Zbirke|Koleksiyonlar|Sammlungen
+My collections|Moje zbirke|Koleksiyonlarım|Meine Sammlungen
+Recipe collections|Zbirke recepata|Tarif koleksiyonları|Rezeptsammlungen
+Cooking journal|Dnevnik kuhanja|Yemek günlüğü|Kochtagebuch
+Kitchen equipment|Kuhinjska oprema|Mutfak ekipmanı|Küchenausstattung
+Equipment|Oprema|Ekipman|Ausstattung
+Recipe comparison|Poređenje recepata|Tarif karşılaştırma|Rezeptvergleich
+Good food.|Dobra hrana.|Güzel yemekler.|Gutes Essen.
+All in one place.|Sve na jednom mjestu.|Hepsi bir arada.|Alles an einem Ort.
+Good food. All in one place.|Dobra hrana. Sve na jednom mjestu.|Güzel yemekler. Hepsi bir arada.|Gutes Essen. Alles an einem Ort.
+Your personal cookbook|Vaša lična kuharica|Kişisel yemek kitabınız|Dein persönliches Kochbuch
+Browse recipes, compare variations and scale your next batch.|Pregledajte recepte, uporedite varijante i prilagodite količine.|Tariflere göz atın, çeşitleri karşılaştırın ve miktarları ayarlayın.|Rezepte durchsuchen, Varianten vergleichen und Mengen anpassen.
+Explore recipes|Istraži recepte|Tarifleri keşfet|Rezepte entdecken
+Video to recipe|Video u recept|Videodan tarife|Video zum Rezept
+Shopping list|Lista za kupovinu|Alışveriş listesi|Einkaufsliste
+Resume ingredient browser|Nastavi pretragu sastojaka|Malzeme aramasına dön|Zutatensuche fortsetzen
+Admin|Administrator|Yönetici|Admin
+Close|Zatvori|Kapat|Schließen
+Open|Otvori|Aç|Öffnen
+Save|Sačuvaj|Kaydet|Speichern
+Cancel|Otkaži|İptal|Abbrechen
+Edit|Uredi|Düzenle|Bearbeiten
+Delete|Obriši|Sil|Löschen
+Remove|Ukloni|Kaldır|Entfernen
+Update|Ažuriraj|Güncelle|Aktualisieren
+Apply|Primijeni|Uygula|Anwenden
+Apply filters|Primijeni filtere|Filtreleri uygula|Filter anwenden
+Search|Pretraži|Ara|Suchen
+Search recipes or ingredients…|Pretraži recepte ili sastojke…|Tarif veya malzeme ara…|Rezepte oder Zutaten suchen…
+Search ingredients|Pretraži sastojke|Malzeme ara|Zutaten suchen
+Global search|Globalna pretraga|Genel arama|Globale Suche
+Search everything…|Pretraži sve…|Her şeyi ara…|Alles durchsuchen…
+All|Sve|Tümü|Alle
+All recipes|Svi recepti|Tüm tarifler|Alle Rezepte
+Sweet|Slatko|Tatlı|Süß
+Savory|Slano|Tuzlu|Herzhaft
+Savory recipes|Slani recepti|Tuzlu tarifler|Herzhafte Rezepte
+Sweet recipes|Slatki recepti|Tatlı tarifler|Süße Rezepte
+Brownies|Brownies|Brownie|Brownies
+Desserts|Deserti|Tatlılar|Desserts
+Breakfast|Doručak|Kahvaltı|Frühstück
+Cookies & bars|Keksi i pločice|Kurabiye ve barlar|Kekse und Riegel
+Drinks|Pića|İçecekler|Getränke
+Sauces|Umaci|Soslar|Soßen
+Meal Prep|Priprema obroka|Öğün hazırlığı|Meal Prep
+Breakfast & Lunch|Doručak i ručak|Kahvaltı ve öğle yemeği|Frühstück und Mittagessen
+Dinner|Večera|Akşam yemeği|Abendessen
+Cheesecakes|Cheesecake kolači|Cheesecake|Käsekuchen
+Cakes|Kolači|Pastalar|Kuchen
+Main meals|Glavna jela|Ana yemekler|Hauptgerichte
+Pasta|Tjestenina|Makarna|Pasta
+Rice dishes|Jela od riže|Pirinç yemekleri|Reisgerichte
+Wraps & sandwiches|Wrapovi i sendviči|Dürümler ve sandviçler|Wraps und Sandwiches
+Salads|Salate|Salatalar|Salate
+Soups|Supe|Çorbalar|Suppen
+Side dishes|Prilozi|Yan yemekler|Beilagen
+All types|Sve vrste|Tüm türler|Alle Typen
+Protein-enriched|Obogaćeno proteinima|Protein ilaveli|Proteinangereichert
+Other recipes|Ostali recepti|Diğer tarifler|Andere Rezepte
+All statuses|Svi statusi|Tüm durumlar|Alle Status
+Any total time|Bilo koje ukupno vrijeme|Tüm süreler|Beliebige Gesamtdauer
+5 min or less|5 min ili manje|5 dk veya daha az|5 Min. oder weniger
+10 min or less|10 min ili manje|10 dk veya daha az|10 Min. oder weniger
+15 min or less|15 min ili manje|15 dk veya daha az|15 Min. oder weniger
+20 min or less|20 min ili manje|20 dk veya daha az|20 Min. oder weniger
+20 min and above|20 min i više|20 dk ve üzeri|20 Min. und mehr
+Time pending|Vrijeme nije navedeno|Süre belirtilmemiş|Zeit nicht angegeben
+Any ingredient count|Bilo koji broj sastojaka|Tüm malzeme sayıları|Beliebige Zutatenanzahl
+Up to 2 main ingredients|Do 2 glavna sastojka|En fazla 2 ana malzeme|Bis zu 2 Hauptzutaten
+Up to 3 main ingredients|Do 3 glavna sastojka|En fazla 3 ana malzeme|Bis zu 3 Hauptzutaten
+Up to 4 main ingredients|Do 4 glavna sastojka|En fazla 4 ana malzeme|Bis zu 4 Hauptzutaten
+Up to 5 main ingredients|Do 5 glavnih sastojaka|En fazla 5 ana malzeme|Bis zu 5 Hauptzutaten
+5 or more main ingredients|5 ili više glavnih sastojaka|5 veya daha fazla ana malzeme|5 oder mehr Hauptzutaten
+Ingredients pending|Sastojci nisu navedeni|Malzemeler belirtilmemiş|Zutaten nicht angegeben
+Any ingredient availability|Bilo koja dostupnost|Tüm bulunabilirlik durumları|Beliebige Verfügbarkeit
+Household ingredients|Kućni sastojci|Evde bulunan malzemeler|Haushaltszutaten
+Common ingredients|Uobičajeni sastojci|Yaygın malzemeler|Übliche Zutaten
+Rare ingredients|Rijetki sastojci|Nadir malzemeler|Seltene Zutaten
+Availability pending|Dostupnost nije navedena|Bulunabilirlik belirtilmemiş|Verfügbarkeit nicht angegeben
+Default order|Zadani redoslijed|Varsayılan sıralama|Standardreihenfolge
+Name A–Z|Naziv A–Z|Ad A–Z|Name A–Z
+Total time|Ukupno vrijeme|Toplam süre|Gesamtzeit
+Untested recipe|Neisproban recept|Denenmemiş tarif|Ungetestetes Rezept
+Tested recipe|Isproban recept|Denenmiş tarif|Getestetes Rezept
+Personal draft|Lični nacrt|Kişisel taslak|Persönlicher Entwurf
+Quick preview|Brzi pregled|Hızlı önizleme|Schnellvorschau
+Start cooking|Započni kuhanje|Pişirmeye başla|Mit Kochen beginnen
+Cooking mode|Način kuhanja|Pişirme modu|Kochmodus
+Customize|Prilagodi|Özelleştir|Anpassen
+Substitute|Zamijeni|Değiştir|Ersetzen
+Cost|Trošak|Maliyet|Kosten
+Save to collection|Sačuvaj u zbirku|Koleksiyona kaydet|In Sammlung speichern
+Compare|Uporedi|Karşılaştır|Vergleichen
+Share|Podijeli|Paylaş|Teilen
+Log result|Zabilježi rezultat|Sonucu kaydet|Ergebnis protokollieren
+Plan meal|Planiraj obrok|Öğün planla|Mahlzeit planen
+Preparation|Priprema|Hazırlık|Vorbereitung
+Cooking|Kuhanje|Pişirme|Garzeit
+Cooling / resting|Hlađenje / odmaranje|Soğutma / dinlendirme|Abkühlen / Ruhen
+Main ingredients|Glavni sastojci|Ana malzemeler|Hauptzutaten
+Ingredient availability|Dostupnost sastojaka|Malzeme bulunabilirliği|Zutatenverfügbarkeit
+Oven|Rerna|Fırın|Ofen
+Original yield|Originalna količina|Orijinal miktar|Originalmenge
+Ingredients|Sastojci|Malzemeler|Zutaten
+Storage / eat within|Čuvanje / rok upotrebe|Saklama / tüketim süresi|Aufbewahrung / Verbrauch
+Original recorded instructions|Originalne upute|Orijinal talimatlar|Originalanleitung
+Add recipe to shopping list|Dodaj recept na listu za kupovinu|Tarifi alışveriş listesine ekle|Rezept zur Einkaufsliste hinzufügen
+Not specified|Nije navedeno|Belirtilmemiş|Nicht angegeben
+Not required|Nije potrebno|Gerekmiyor|Nicht erforderlich
+Estimated nutrition per portion|Procijenjene nutritivne vrijednosti po porciji|Porsiyon başına tahmini besin değerleri|Geschätzte Nährwerte pro Portion
+Energy|Energija|Enerji|Energie
+Protein|Proteini|Protein|Eiweiß
+Carbohydrates|Ugljikohidrati|Karbonhidrat|Kohlenhydrate
+Fat|Masti|Yağ|Fett
+Previous|Prethodno|Önceki|Zurück
+Next|Sljedeće|Sonraki|Weiter
+Finish|Završi|Bitir|Fertig
+Step timer|Tajmer koraka|Adım zamanlayıcı|Schritttimer
+Minutes|Minute|Dakika|Minuten
+Start timer|Pokreni tajmer|Zamanlayıcıyı başlat|Timer starten
+Pause / resume|Pauziraj / nastavi|Duraklat / devam et|Pause / fortsetzen
+Reset|Poništi|Sıfırla|Zurücksetzen
+Batch ingredients|Sastojci za količinu|Parti malzemeleri|Zutaten für die Menge
+Cooking complete|Kuhanje završeno|Pişirme tamamlandı|Kochen abgeschlossen
+Available ingredients|Dostupni sastojci|Mevcut malzemeler|Verfügbare Zutaten
+Ingredient|Sastojak|Malzeme|Zutat
+Quantity / note (optional)|Količina / bilješka (opcionalno)|Miktar / not (isteğe bağlı)|Menge / Notiz (optional)
+Add ingredient|Dodaj sastojak|Malzeme ekle|Zutat hinzufügen
+Recipe matches|Odgovarajući recepti|Uygun tarifler|Passende Rezepte
+View|Prikaži|Görüntüle|Ansehen
+Missing to list|Nedostaje: na listu|Eksikleri listeye ekle|Fehlende zur Liste
+All listed ingredients available|Svi navedeni sastojci dostupni|Tüm malzemeler mevcut|Alle Zutaten verfügbar
+Base recipe|Osnovni recept|Temel tarif|Basisrezept
+Load recipe|Učitaj recept|Tarifi yükle|Rezept laden
+Scale ingredients|Prilagodi količine sastojaka|Malzeme miktarlarını ayarla|Zutaten skalieren
+Ask AI for a variation|Zatraži AI varijantu|AI ile alternatif oluştur|KI-Variante anfragen
+Edit your version|Uredi svoju verziju|Kendi sürümünü düzenle|Eigene Version bearbeiten
+Version name|Naziv verzije|Sürüm adı|Versionsname
+Yield|Količina|Miktar|Ergiebigkeit
+Ingredients (quantity | unit | name)|Sastojci (količina / jedinica / naziv)|Malzemeler (miktar / birim / ad)|Zutaten (Menge / Einheit / Name)
+Preparation (one step per line)|Priprema (jedan korak po redu)|Hazırlık (satır başına bir adım)|Zubereitung (ein Schritt pro Zeile)
+Personal notes|Lične bilješke|Kişisel notlar|Persönliche Notizen
+Oven setting|Postavka rerne|Fırın ayarı|Ofeneinstellung
+Save personal version|Sačuvaj ličnu verziju|Kişisel sürümü kaydet|Persönliche Version speichern
+Personal version history|Historija ličnih verzija|Kişisel sürüm geçmişi|Persönlicher Versionsverlauf
+Category|Kategorija|Kategori|Kategorie
+Flavor|Okus|Tat|Geschmack
+Any category|Bilo koja kategorija|Tüm kategoriler|Beliebige Kategorie
+Any flavor|Bilo koji okus|Tüm tatlar|Beliebiger Geschmack
+Maximum time (minutes, optional)|Maksimalno vrijeme (minute, opcionalno)|En uzun süre (dakika, isteğe bağlı)|Maximale Zeit (Minuten, optional)
+Only recipes matching my pantry|Samo recepti koji odgovaraju mojoj ostavi|Sadece kilerime uyan tarifler|Nur passende Vorratsrezepte
+Spin the roulette|Zavrti rulet|Ruleti çevir|Roulette drehen
+Find an ingredient|Pronađi sastojak|Malzeme bul|Zutat finden
+Use in Studio|Koristi u studiju|Stüdyoda kullan|Im Studio verwenden
+Problem|Problem|Sorun|Problem
+Optional notes|Opcionalne bilješke|İsteğe bağlı notlar|Optionale Notizen
+Diagnose|Dijagnosticiraj|Sorunu incele|Diagnostizieren
+Common problems|Česti problemi|Yaygın sorunlar|Häufige Probleme
+Copy troubleshooting prompt for ChatGPT|Kopiraj upit za ChatGPT|ChatGPT sorun giderme istemini kopyala|ChatGPT-Fehlerhilfe kopieren
+What would you like to make?|Šta želite napraviti?|Ne yapmak istersiniz?|Was möchtest du zubereiten?
+Preferences or constraints|Preferencije ili ograničenja|Tercihler veya kısıtlamalar|Vorlieben oder Einschränkungen
+Include my pantry|Uključi moju ostavu|Kilerimi dahil et|Meinen Vorrat einbeziehen
+Copy recipe-generation prompt|Kopiraj upit za recept|Tarif oluşturma istemini kopyala|Rezeptprompt kopieren
+Open ChatGPT|Otvori ChatGPT|ChatGPT'yi aç|ChatGPT öffnen
+Import draft|Uvezi nacrt|Taslağı içe aktar|Entwurf importieren
+Date|Datum|Tarih|Datum
+Meal|Obrok|Öğün|Mahlzeit
+Lunch|Ručak|Öğle yemeği|Mittagessen
+Snack|Užina|Atıştırmalık|Snack
+← Previous week|← Prošla sedmica|← Önceki hafta|← Vorige Woche
+Next week →|Sljedeća sedmica →|Sonraki hafta →|Nächste Woche →
+Today|Danas|Bugün|Heute
+Add meal|Dodaj obrok|Öğün ekle|Mahlzeit hinzufügen
+Batch yield / portions|Količina / porcije|Miktar / porsiyon|Menge / Portionen
+Add to calendar|Dodaj u kalendar|Takvime ekle|Zum Kalender hinzufügen
+Add this week to shopping list|Dodaj ovu sedmicu na listu|Bu haftayı alışveriş listesine ekle|Diese Woche zur Einkaufsliste hinzufügen
+Add stored food|Dodaj spremljenu hranu|Saklanan gıda ekle|Lebensmittel hinzufügen
+Food or prepared recipe|Hrana ili pripremljen recept|Gıda veya hazırlanmış tarif|Lebensmittel oder zubereitetes Rezept
+Storage location|Mjesto čuvanja|Saklama yeri|Aufbewahrungsort
+Fridge|Frižider|Buzdolabı|Kühlschrank
+Freezer|Zamrzivač|Dondurucu|Gefrierschrank
+Pantry|Ostava|Kiler|Vorratskammer
+Portions / quantity|Porcije / količina|Porsiyon / miktar|Portionen / Menge
+Stored on|Spremljeno dana|Saklama tarihi|Eingelagert am
+Use-by or review date|Rok upotrebe ili datum provjere|Son tüketim veya kontrol tarihi|Verbrauchs- oder Prüfdatum
+Storage notes|Bilješke o čuvanju|Saklama notları|Aufbewahrungsnotizen
+Add to inventory|Dodaj u inventar|Envantere ekle|Zum Bestand hinzufügen
+Inventory & date reminders|Inventar i podsjetnici|Envanter ve tarih hatırlatıcıları|Bestand und Erinnerungen
+Remove / consumed|Ukloni / potrošeno|Kaldır / tüketildi|Entfernen / verbraucht
+Collection name|Naziv zbirke|Koleksiyon adı|Sammlungsname
+Create collection|Napravi zbirku|Koleksiyon oluştur|Sammlung erstellen
+Delete collection|Obriši zbirku|Koleksiyonu sil|Sammlung löschen
+Date cooked|Datum kuhanja|Pişirme tarihi|Kochdatum
+Rating|Ocjena|Puan|Bewertung
+What worked? What would you change?|Šta je uspjelo? Šta biste promijenili?|Ne işe yaradı? Neyi değiştirirdiniz?|Was gelang? Was würdest du ändern?
+Save journal entry|Sačuvaj zapis|Günlük kaydını kaydet|Tagebucheintrag speichern
+My cooking history|Moja historija kuhanja|Pişirme geçmişim|Mein Kochverlauf
+Open recipe|Otvori recept|Tarifi aç|Rezept öffnen
+Equipment match preview|Pregled podudaranja opreme|Ekipman uyum önizlemesi|Ausstattungsabgleich
+Check recipe|Provjeri recept|Tarifi kontrol et|Rezept prüfen
+First recipe|Prvi recept|İlk tarif|Erstes Rezept
+Second recipe|Drugi recept|İkinci tarif|Zweites Rezept
+Seller / store|Prodavač / trgovina|Satıcı / mağaza|Verkäufer / Geschäft
+Destination|Odredište|Varış yeri|Zielland
+Currency|Valuta|Para birimi|Währung
+Package size|Veličina pakovanja|Paket boyutu|Packungsgröße
+Package unit|Jedinica pakovanja|Paket birimi|Packungseinheit
+Package price|Cijena pakovanja|Paket fiyatı|Packungspreis
+Shipping per order (if known)|Dostava po narudžbi (ako je poznata)|Sipariş başına kargo (biliniyorsa)|Versand pro Bestellung (falls bekannt)
+Estimated import charges per package (if known)|Procijenjeni uvozni troškovi po paketu|Tahmini ithalat masrafları (biliniyorsa)|Geschätzte Einfuhrkosten (falls bekannt)
+Observed date|Datum cijene|Fiyat tarihi|Beobachtungsdatum
+Product/source link|Link proizvoda/izvora|Ürün/kaynak bağlantısı|Produkt-/Quellenlink
+Availability|Dostupnost|Stok durumu|Verfügbarkeit
+Notes|Bilješke|Notlar|Notizen
+Save price observation|Sačuvaj cijenu|Fiyat kaydını kaydet|Preisbeobachtung speichern
+History|Historija|Geçmiş|Verlauf
+Alert|Upozorenje|Bildirim|Alarm
+Offers|Ponude|Teklifler|Angebote
+Record a price|Zabilježi cijenu|Fiyat kaydet|Preis erfassen
+Price alerts and watchlist|Upozorenja o cijenama i lista praćenja|Fiyat uyarıları ve takip listesi|Preisalarme und Merkliste
+International shipping comparison|Poređenje međunarodne dostave|Uluslararası kargo karşılaştırması|Internationaler Versandvergleich
+Compare this product across destinations|Uporedi ovaj proizvod po odredištima|Bu ürünü ülkelere göre karşılaştır|Produkt nach Zielland vergleichen
+Import research response|Uvezi rezultate pretrage|Araştırma yanıtını içe aktar|Rechercheergebnis importieren
+Paste ChatGPT results|Zalijepi rezultate ChatGPT-a|ChatGPT sonuçlarını yapıştır|ChatGPT-Ergebnisse einfügen
+Review parsed prices|Pregledaj prepoznate cijene|Ayrıştırılan fiyatları incele|Erkannte Preise prüfen
+Copy exact format prompt|Kopiraj upit za tačan format|Tam biçim istemini kopyala|Formatprompt kopieren
+Add exact package price|Dodaj tačnu cijenu paketa|Tam paket fiyatı ekle|Genauen Packungspreis hinzufügen
+Recorded grocery offers|Zabilježene ponude namirnica|Kayıtlı market teklifleri|Erfasste Lebensmittelangebote
+Recipe cost calculator|Kalkulator troškova recepta|Tarif maliyet hesaplayıcı|Rezeptkostenrechner
+Country|Država|Ülke|Land
+Batch multiplier|Množitelj količine|Miktar çarpanı|Mengenmultiplikator
+Calculate|Izračunaj|Hesapla|Berechnen
+Quantity|Količina|Miktar|Menge
+Source|Izvor|Kaynak|Quelle
+Consumed cost|Trošak utrošenih sastojaka|Kullanılan miktarın maliyeti|Verbrauchskosten
+Import grocery prices|Uvezi cijene namirnica|Market fiyatlarını içe aktar|Lebensmittelpreise importieren
+Open shopping list|Otvori listu za kupovinu|Alışveriş listesini aç|Einkaufsliste öffnen
+Add grocery prices|Dodaj cijene namirnica|Market fiyatlarını ekle|Lebensmittelpreise hinzufügen
+Recalculate|Preračunaj|Yeniden hesapla|Neu berechnen
+Appearance|Izgled|Görünüm|Darstellung
+Theme|Tema|Tema|Design
+Language|Jezik|Dil|Sprache
+Navigation language|Jezik|Dil|Sprache
+Original dark|Originalna tamna|Orijinal koyu|Original dunkel
+Light|Svijetla|Açık|Hell
+AMOLED black|AMOLED crna|AMOLED siyah|AMOLED-Schwarz
+Forest|Šuma|Orman|Wald
+Private data backup|Sigurnosna kopija ličnih podataka|Özel veri yedeği|Private Datensicherung
+Download backup|Preuzmi kopiju|Yedeği indir|Sicherung herunterladen
+Paste your backup JSON|Zalijepi JSON kopiju|JSON yedeğini yapıştır|JSON-Sicherung einfügen
+Restore personal workspace|Vrati lični radni prostor|Kişisel alanı geri yükle|Persönlichen Arbeitsbereich wiederherstellen
+Offline mode|Offline način|Çevrimdışı mod|Offlinemodus
+Save offline files|Sačuvaj offline datoteke|Çevrimdışı dosyaları kaydet|Offline-Dateien speichern
+Cloud synchronization|Sinhronizacija oblaka|Bulut eşitleme|Cloud-Synchronisierung
+Email|E-mail|E-posta|E-Mail
+Password|Lozinka|Şifre|Passwort
+Sign in to private sync|Prijavi se za privatnu sinhronizaciju|Özel eşitlemeye giriş yap|Zur privaten Synchronisierung anmelden
+Upload this device|Pošalji podatke ovog uređaja|Bu cihazı yükle|Dieses Gerät hochladen
+Restore from cloud|Vrati iz oblaka|Buluttan geri yükle|Aus der Cloud wiederherstellen
+Sign out|Odjavi se|Çıkış yap|Abmelden
+Install app|Instaliraj aplikaciju|Uygulamayı yükle|App installieren
+Install Recipe Vault|Instaliraj Recipe Vault|Recipe Vault'u yükle|Recipe Vault installieren
+Language packs|Jezički paketi|Dil paketleri|Sprachpakete
+Catalogue translation|Prijevod kataloga|Katalog çevirisi|Katalogübersetzung
+Download translation request|Preuzmi zahtjev za prijevod|Çeviri isteğini indir|Übersetzungsanfrage herunterladen
+Import translation pack|Uvezi jezički paket|Dil paketini içe aktar|Sprachpaket importieren
+Translation coverage|Pokrivenost prijevodom|Çeviri kapsamı|Übersetzungsabdeckung
+Use original English|Koristi originalni engleski|Orijinal İngilizceyi kullan|Englisches Original verwenden
+No results|Nema rezultata|Sonuç yok|Keine Ergebnisse
+No entry found.|Nema rezultata.|Kayıt bulunamadı.|Kein Eintrag gefunden.
+No recipes available.|Nema dostupnih recepata.|Tarif bulunamadı.|Keine Rezepte verfügbar.
+No recipe selected.|Nije odabran recept.|Tarif seçilmedi.|Kein Rezept ausgewählt.
+Nothing stored yet.|Još nema spremljenih namirnica.|Henüz saklanan gıda yok.|Noch nichts eingelagert.
+No entries yet.|Još nema zapisa.|Henüz kayıt yok.|Noch keine Einträge.
+Choose two recipes.|Odaberite dva recepta.|İki tarif seçin.|Zwei Rezepte auswählen.
+Copied.|Kopirano.|Kopyalandı.|Kopiert.
+Price history|Historija cijena|Fiyat geçmişi|Preisverlauf
+Exclude|Isključi|Hariç tut|Ausschließen
+Save these observations|Sačuvaj ove cijene|Bu kayıtları kaydet|Diese Beobachtungen speichern
+Open full recipe|Otvori cijeli recept|Tam tarifi aç|Vollständiges Rezept öffnen
+Log cooking result|Zabilježi rezultat kuhanja|Pişirme sonucunu kaydet|Kochergebnis protokollieren
+Scale recipe|Prilagodi količinu recepta|Tarif miktarını ayarla|Rezept skalieren
+New batch yield|Nova količina|Yeni miktar|Neue Menge
+Personalized recipe draft|Lični nacrt recepta|Kişiselleştirilmiş tarif taslağı|Personalisierter Rezeptentwurf
+Texture|Tekstura|Doku|Textur
+Sweetness|Slatkoća|Tatlılık|Süße
+Other changes|Ostale izmjene|Diğer değişiklikler|Weitere Änderungen
+Import result|Uvezi rezultat|Sonucu içe aktar|Ergebnis importieren
+Find alternatives|Pronađi zamjene|Alternatif bul|Alternativen finden
+Open Recipe Studio|Otvori studio za recepte|Tarif stüdyosunu aç|Rezeptstudio öffnen
+Collection|Zbirka|Koleksiyon|Sammlung
+Or create a new collection|Ili napravi novu zbirku|Veya yeni koleksiyon oluştur|Oder neue Sammlung erstellen
+Share recipe|Podijeli recept|Tarifi paylaş|Rezept teilen
+Copy recipe link|Kopiraj link recepta|Tarif bağlantısını kopyala|Rezeptlink kopieren
+Copy ingredients & instructions|Kopiraj sastojke i upute|Malzemeleri ve talimatları kopyala|Zutaten und Anleitung kopieren
+Share with device|Podijeli putem uređaja|Cihazla paylaş|Über Gerät teilen
+Shipping|Dostava|Kargo|Versand
+Import charges|Uvozni troškovi|İthalat masrafları|Einfuhrkosten
+Source link|Link izvora|Kaynak bağlantısı|Quellenlink
+Set price alert|Postavi upozorenje cijene|Fiyat bildirimi ayarla|Preisalarm einstellen
+Save alert|Sačuvaj upozorenje|Bildirimi kaydet|Alarm speichern
+Compare destinations|Uporedi odredišta|Ülkeleri karşılaştır|Zielländer vergleichen
+Exact product|Tačan proizvod|Tam ürün|Genaues Produkt
+Unknown|Nepoznato|Bilinmiyor|Unbekannt
+In stock|Na stanju|Stokta|Auf Lager
+Out of stock|Nema na stanju|Stokta yok|Nicht auf Lager
+Unverified|Neprovjereno|Doğrulanmamış|Nicht verifiziert
+Recipe|Recept|Tarif|Rezept
+All ingredients|Svi sastojci|Tüm malzemeler|Alle Zutaten
+Recipe links|Linkovi recepata|Tarif bağlantıları|Rezeptlinks
+Ingredient details|Detalji sastojka|Malzeme ayrıntıları|Zutatendetails
+Use by date|Rok upotrebe|Son tüketim tarihi|Verbrauchsdatum
+Upcoming reminders|Predstojeći podsjetnici|Yaklaşan hatırlatıcılar|Anstehende Erinnerungen
+Date reached|Datum je dostignut|Tarih geldi|Datum erreicht
+Date approaching|Datum se približava|Tarih yaklaşıyor|Datum nähert sich
+Enable notifications|Uključi obavijesti|Bildirimleri aç|Benachrichtigungen aktivieren
+Add reminder|Dodaj podsjetnik|Hatırlatıcı ekle|Erinnerung hinzufügen
+Import from text or file|Uvezi iz teksta ili datoteke|Metin veya dosyadan içe aktar|Aus Text oder Datei importieren
+Paste recipe text|Zalijepi tekst recepta|Tarif metnini yapıştır|Rezepttext einfügen
+Choose a file|Odaberi datoteku|Dosya seç|Datei auswählen
+Create editable draft|Napravi nacrt za uređivanje|Düzenlenebilir taslak oluştur|Bearbeitbaren Entwurf erstellen
+Review draft|Pregledaj nacrt|Taslağı incele|Entwurf prüfen
+Recipe name|Naziv recepta|Tarif adı|Rezeptname
+Save private recipe|Sačuvaj lični recept|Özel tarifi kaydet|Privates Rezept speichern
+Copy importer prompt|Kopiraj upit za uvoz|İçe aktarma istemini kopyala|Importprompt kopieren
+Open video importer|Otvori uvoz videa|Video içe aktarmayı aç|Videoimport öffnen
+Private imported recipes|Lično uvezeni recepti|Özel içe aktarılan tarifler|Privat importierte Rezepte
+No private imports yet.|Još nema ličnih uvoza.|Henüz özel içe aktarma yok.|Noch keine privaten Importe.
+Add source link|Dodaj link izvora|Kaynak bağlantısı ekle|Quellenlink hinzufügen
+Fetch public recipe|Učitaj javni recept|Genel tarifi getir|Öffentliches Rezept abrufen
+Saved recipes|Sačuvani recepti|Kaydedilen tarifler|Gespeicherte Rezepte
+Recipe tools|Alati za recepte|Tarif araçları|Rezeptwerkzeuge
+Search all of Recipe Vault|Pretraži cijeli Recipe Vault|Tüm Recipe Vault'ta ara|Ganz Recipe Vault durchsuchen`;
+const dict={bs:{},tr:{},de:{}};
+for(const line of rows.split('\n')){let [key,bs,tr,de]=line.split('|');if(line.split('|').length!==4)continue;for(const [l,v] of Object.entries({bs,tr,de}))dict[l][key]=v}
+const more=`Cook with ingredients you own|Kuhajte sa sastojcima koje imate|Elinizdeki malzemelerle pişirin|Mit vorhandenen Zutaten kochen
+Customize and save your own version|Prilagodite i sačuvajte svoju verziju|Kendi sürümünüzü özelleştirin ve kaydedin|Eigene Version anpassen und speichern
+Diagnose and fix baking problems|Prepoznajte i riješite probleme pri pečenju|Pişirme sorunlarını bulun ve çözün|Backprobleme erkennen und beheben
+Get a recipe idea right now|Odmah pronađite ideju za recept|Hemen bir tarif fikri bulun|Jetzt eine Rezeptidee finden
+Find alternatives and understand trade-offs|Pronađite zamjene i razumijte razlike|Alternatifleri ve farklarını keşfedin|Alternativen und ihre Unterschiede kennenlernen
+Track retailer offers and prices|Pratite ponude i cijene trgovina|Satıcı tekliflerini ve fiyatları takip edin|Händlerangebote und Preise verfolgen
+Plan recipes for the week|Planirajte recepte za sedmicu|Haftanın tariflerini planlayın|Rezepte für die Woche planen
+Track prepared food and use-by dates|Pratite spremljenu hranu i rokove|Hazırlanan yemekleri ve tüketim tarihlerini takip edin|Vorräte und Verbrauchsdaten verfolgen
+Compare the cost of your grocery list|Uporedite troškove liste za kupovinu|Alışveriş listenizin maliyetini karşılaştırın|Kosten deiner Einkaufsliste vergleichen
+Organize your personal recipes|Organizujte lične recepte|Kişisel tariflerinizi düzenleyin|Persönliche Rezepte organisieren
+Learn how ingredients work|Saznajte kako sastojci djeluju|Malzemelerin işlevini öğrenin|Die Funktion von Zutaten kennenlernen
+Import a video or structured recipe|Uvezite video ili strukturirani recept|Video veya tarif içe aktarın|Video oder strukturiertes Rezept importieren
+Save what you have; matches are based on ingredient names, not quantities.|Sačuvajte što imate; podudaranja se temelje na nazivima, ne količinama.|Elinizdekileri kaydedin; eşleştirme miktara değil malzeme adına dayanır.|Speichere deinen Vorrat; der Abgleich nutzt Namen, nicht Mengen.
+Edit a recipe into your own private version. The public recipe stays unchanged.|Uredite svoju ličnu verziju recepta. Javni recept ostaje isti.|Tarifi özel sürümünüze dönüştürün. Genel tarif değişmez.|Bearbeite eine private Version. Das öffentliche Rezept bleibt unverändert.
+Let Recipe Vault choose something for you.|Neka Recipe Vault izabere za vas.|Recipe Vault sizin için seçsin.|Lass Recipe Vault etwas für dich auswählen.
+Find a practical replacement, then review the effect on your specific recipe.|Pronađite praktičnu zamjenu i provjerite učinak na recept.|Uygun alternatifi bulun ve tarifinizdeki etkisini kontrol edin.|Finde einen Ersatz und prüfe den Einfluss auf dein Rezept.
+Choose the symptom that best matches what happened.|Odaberite simptom koji najbolje odgovara problemu.|Yaşadığınız soruna en yakın belirtiyi seçin.|Wähle das Symptom, das am besten zum Problem passt.
+Create a prompt for ChatGPT, then paste its recipe draft into the importer.|Napravite upit za ChatGPT i zalijepite nacrt u uvoz.|ChatGPT için istem oluşturun ve tarif taslağını içe aktarın.|Erstelle einen ChatGPT-Prompt und füge den Entwurf in den Import ein.
+A practical guide to ingredients and how they behave.|Praktični vodič za sastojke i njihova svojstva.|Malzemeler ve işlevleri için pratik rehber.|Praktischer Leitfaden für Zutaten und ihre Eigenschaften.
+Plan recipes and batch quantities for your week.|Planirajte recepte i količine za svoju sedmicu.|Haftanın tariflerini ve miktarlarını planlayın.|Plane Rezepte und Mengen für deine Woche.
+Save notes, ratings and changes from your own cooking experiments.|Sačuvajte bilješke, ocjene i izmjene iz kuhanja.|Pişirme denemelerinizin notlarını, puanlarını ve değişikliklerini kaydedin.|Speichere Notizen, Bewertungen und Änderungen deiner Kochversuche.
+Save your kitchen kit and check recipes against common equipment names.|Sačuvajte opremu i provjerite recepte prema nazivima opreme.|Mutfak ekipmanınızı kaydedin ve tarifleri kontrol edin.|Speichere deine Ausstattung und prüfe Rezepte.
+Compare two recipes side by side.|Uporedite dva recepta jedan pored drugog.|İki tarifi yan yana karşılaştırın.|Vergleiche zwei Rezepte nebeneinander.
+Compare your recorded retailer prices, shipping and price history.|Uporedite cijene, dostavu i historiju zabilježenih ponuda.|Kayıtlı fiyatları, kargoyu ve fiyat geçmişini karşılaştırın.|Vergleiche erfasste Händlerpreise, Versand und Preisverlauf.
+Paste a ChatGPT shopping-research response or record verified package prices.|Zalijepite rezultate pretrage iz ChatGPT-a ili zabilježite provjerene cijene.|ChatGPT alışveriş araştırmasını yapıştırın veya doğrulanmış fiyatları kaydedin.|Füge ChatGPT-Einkaufsrecherche ein oder erfasse geprüfte Preise.
+Personal data, appearance and optional cloud backup.|Lični podaci, izgled i opcionalna kopija u oblaku.|Kişisel veriler, görünüm ve isteğe bağlı bulut yedeği.|Persönliche Daten, Darstellung und optionale Cloud-Sicherung.
+Add ingredients to see useful matches.|Dodajte sastojke za prikaz odgovarajućih recepata.|Uygun tarifleri görmek için malzeme ekleyin.|Füge Zutaten hinzu, um passende Rezepte zu sehen.
+Add the ingredients in your kitchen.|Dodajte sastojke u svojoj kuhinji.|Mutfağınızdaki malzemeleri ekleyin.|Füge die Zutaten in deiner Küche hinzu.
+Saved versions will appear here.|Sačuvane verzije pojavit će se ovdje.|Kaydedilen sürümler burada görünür.|Gespeicherte Versionen erscheinen hier.
+No recipes match. Try broader filters.|Nema odgovarajućih recepata. Proširite filtere.|Uygun tarif yok. Filtreleri genişletin.|Keine passenden Rezepte. Erweitere die Filter.
+Create a collection to get started.|Napravite zbirku za početak.|Başlamak için koleksiyon oluşturun.|Erstelle eine Sammlung, um zu beginnen.
+Set an alert from an offer.|Postavite upozorenje iz ponude.|Bir teklif için bildirim ayarlayın.|Erstelle einen Alarm aus einem Angebot.
+Add recipes to the shopping list to optimize your purchases.|Dodajte recepte na listu za optimizaciju kupovine.|Alışverişi optimize etmek için listeye tarif ekleyin.|Füge Rezepte zur Einkaufsliste hinzu.
+Review imported price observations|Pregledaj uvezene cijene|İçe aktarılan fiyatları incele|Importierte Preisbeobachtungen prüfen
+Restoring replaces only this personal workspace, not public recipes.|Vraćanje zamjenjuje samo lični prostor, ne javne recepte.|Geri yükleme sadece kişisel alanı değiştirir, genel tarifleri değil.|Wiederherstellung ersetzt nur den persönlichen Bereich, nicht öffentliche Rezepte.
+Recipe not found in the current catalogue.|Recept nije pronađen u katalogu.|Tarif mevcut katalogda bulunamadı.|Rezept im aktuellen Katalog nicht gefunden.
+Show cloud recipes only|Prikaži samo recepte iz oblaka|Yalnızca bulut tariflerini göster|Nur Cloud-Rezepte anzeigen`;
+for(const line of more.split('\n')){let [k,...v]=line.split('|');if(v.length===3)for(const [i,l] of ['bs','tr','de'].entries())dict[l][k]=v[i]}
+const extraUi=`+ New recipe|+ Novi recept|+ Yeni tarif|+ Neues Rezept
+Back up catalogue|Napravi kopiju kataloga|Kataloğu yedekle|Katalog sichern
+Import bundled recipes|Uvezi ugrađene recepte|Paketlenmiş tarifleri içe aktar|Mitgelieferte Rezepte importieren
+Ingredient browser|Pretraga sastojaka|Malzeme tarayıcısı|Zutatenbrowser
+Session history|Historija sesije|Oturum geçmişi|Sitzungsverlauf
+Clear|Očisti|Temizle|Leeren
+Back to shopping list|Nazad na listu za kupovinu|Alışveriş listesine dön|Zur Einkaufsliste
+Turn cooking videos into editable, catalogue-ready recipes.|Pretvorite videozapise kuhanja u recepte za katalog.|Yemek videolarını düzenlenebilir katalog tariflerine dönüştürün.|Kochvideos in bearbeitbare Katalogrezepte umwandeln.
+Submit video|Pošalji video|Video gönder|Video einreichen
+Review inbox|Pregled prijava|İnceleme gelen kutusu|Prüfpostfach
+Share or upload|Podijeli ili učitaj|Paylaş veya yükle|Teilen oder hochladen
+Make a draft|Napravi nacrt|Taslak oluştur|Entwurf erstellen
+Review & publish|Pregledaj i objavi|İncele ve yayınla|Prüfen und veröffentlichen
+Video source|Izvor videa|Video kaynağı|Videoquelle
+Instagram, TikTok or YouTube link (optional)|Instagram, TikTok ili YouTube link (opcionalno)|Instagram, TikTok veya YouTube bağlantısı (isteğe bağlı)|Instagram-, TikTok- oder YouTube-Link (optional)
+Paste a public video link, or upload a clip from your device.|Zalijepite javni video link ili učitajte snimak s uređaja.|Genel video bağlantısını yapıştırın veya cihazınızdan video yükleyin.|Füge einen öffentlichen Videolink ein oder lade einen Clip hoch.
+Choose video or screenshots|Odaberi video ili snimke ekrana|Video veya ekran görüntüsü seç|Video oder Screenshots wählen
+Capture current frame|Snimi trenutni kadar|Mevcut kareyi yakala|Aktuelles Bild aufnehmen
+Remove media|Ukloni medij|Medyayı kaldır|Medien entfernen
+Recipe details|Detalji recepta|Tarif ayrıntıları|Rezeptdetails
+Caption, transcript, or what you know|Opis, transkript ili ono što znate|Açıklama, transkript veya bildikleriniz|Beschreibung, Transkript oder bekannte Informationen
+How should the recipe be made?|Kako treba napraviti recept?|Tarif nasıl hazırlanmalı?|Wie soll das Rezept zubereitet werden?
+Extract the closest documented recipe|Izvuci najbliži dokumentovani recept|En yakın belgelenmiş tarifi çıkar|Bestdokumentiertes Rezept extrahieren
+Create a similar recipe if quantities are missing|Napravi sličan recept ako nedostaju količine|Miktarlar eksikse benzer tarif oluştur|Ähnliches Rezept erstellen, wenn Mengen fehlen
+Preferences (optional)|Preferencije (opcionalno)|Tercihler (isteğe bağlı)|Vorlieben (optional)
+Submit for recipe review|Pošalji na pregled recepta|Tarifi incelemeye gönder|Zur Rezeptprüfung einreichen
+Open ChatGPT instead|Umjesto toga otvori ChatGPT|Bunun yerine ChatGPT'yi aç|Stattdessen ChatGPT öffnen
+Copy recipe prompt|Kopiraj upit za recept|Tarif istemini kopyala|Rezeptprompt kopieren
+Load sample submission|Učitaj primjer prijave|Örnek gönderiyi yükle|Beispieleinreichung laden
+Refresh inbox|Osvježi prijave|Gelen kutusunu yenile|Postfach aktualisieren
+Select a submission to review it.|Odaberite prijavu za pregled.|İncelemek için bir gönderi seçin.|Wähle eine Einreichung zur Prüfung.
+Make AI draft|Napravi AI nacrt|AI taslağı oluştur|KI-Entwurf erstellen
+Copy ChatGPT prompt|Kopiraj ChatGPT upit|ChatGPT istemini kopyala|ChatGPT-Prompt kopieren
+Reject|Odbij|Reddet|Ablehnen
+Recipe draft|Nacrt recepta|Tarif taslağı|Rezeptentwurf
+Flavor section|Sekcija okusa|Tat bölümü|Geschmacksbereich
+Base servings|Osnovne porcije|Temel porsiyon|Basisportionen
+Recipe basis|Osnova recepta|Tarif temeli|Rezeptgrundlage
+Documented extraction|Dokumentovano izdvajanje|Belgelenmiş çıkarım|Dokumentierte Extraktion
+Estimated recreation|Procijenjena rekonstrukcija|Tahmini yeniden oluşturma|Geschätzte Rekonstruktion
+Cooling|Hlađenje|Soğutma|Abkühlen
+Storage|Čuvanje|Saklama|Aufbewahrung
+Evidence / uncertainty notes (required)|Bilješke o dokazima i nesigurnosti (obavezno)|Kanıt / belirsizlik notları (zorunlu)|Nachweise / Unsicherheiten (erforderlich)
+Import recipe JSON from ChatGPT|Uvezi JSON recepta iz ChatGPT-a|ChatGPT tarif JSON'unu içe aktar|Rezept-JSON aus ChatGPT importieren
+Paste the generated JSON|Zalijepi generisani JSON|Oluşturulan JSON'u yapıştır|Erstelltes JSON einfügen
+Load into draft|Učitaj u nacrt|Taslağa yükle|In Entwurf laden
+Save draft|Sačuvaj nacrt|Taslağı kaydet|Entwurf speichern
+Approve & publish recipe|Odobri i objavi recept|Tarifi onayla ve yayınla|Rezept genehmigen und veröffentlichen
+Select all|Odaberi sve|Tümünü seç|Alle auswählen
+Clear all|Očisti sve|Tümünü temizle|Alles löschen
+Open ingredient finder|Otvori pretragu sastojaka|Malzeme bulucuyu aç|Zutatenfinder öffnen
+Missing|Nedostaje|Eksik|Fehlt
+Household|Kućni|Evde bulunan|Haushalt
+Common|Uobičajeni|Yaygın|Üblich
+Rare|Rijetki|Nadir|Selten
+Not synced|Nije sinhronizovano|Eşitlenmedi|Nicht synchronisiert
+No recipes in this selection yet.|Još nema recepata u ovom izboru.|Bu seçimde henüz tarif yok.|Noch keine Rezepte in dieser Auswahl.
+Edit date|Uredi datum|Tarihi düzenle|Datum bearbeiten
+Reminder window|Period podsjetnika|Hatırlatma aralığı|Erinnerungszeitraum
+Later|Kasnije|Daha sonra|Später
+Notifications|Obavijesti|Bildirimler|Benachrichtigungen
+Disable notifications|Isključi obavijesti|Bildirimleri kapat|Benachrichtigungen deaktivieren
+Enabled while app is open|Uključeno dok je aplikacija otvorena|Uygulama açıkken etkin|Aktiv bei geöffneter App
+Off|Isključeno|Kapalı|Aus
+Food or ingredient|Hrana ili sastojak|Gıda veya malzeme|Lebensmittel oder Zutat
+Review|Pregledaj|İncele|Prüfen
+No dates in this reminder window.|Nema datuma u ovom periodu.|Bu aralıkta tarih yok.|Keine Daten in diesem Zeitraum.
+No later dates.|Nema kasnijih datuma.|Daha sonraki tarih yok.|Keine späteren Daten.
+Download current pack|Preuzmi trenutni paket|Mevcut paketi indir|Aktuelles Paket herunterladen
+Translate with supported browser|Prevedi podržanim preglednikom|Desteklenen tarayıcıyla çevir|Mit unterstütztem Browser übersetzen
+Language pack JSON|JSON jezičkog paketa|Dil paketi JSON|Sprachpaket-JSON
+Exact source strings|Tačni izvorni tekstovi|Tam kaynak metinleri|Exakte Quelltexte
+Recipe Vault installed.|Recipe Vault je instaliran.|Recipe Vault yüklendi.|Recipe Vault installiert.
+Public recipe URL|Javni URL recepta|Genel tarif URL'si|Öffentliche Rezept-URL
+Private recipe imported.|Lični recept je uvezen.|Özel tarif içe aktarıldı.|Privates Rezept importiert.
+Interface localization is enabled. Complete translated recipe content requires a language pack; untranslated wording remains English.|Sučelje je lokalizovano. Potpun prijevod recepata zahtijeva jezički paket; neprevedeni tekst ostaje na engleskom.|Arayüz yerelleştirildi. Tariflerin tamamı için dil paketi gerekir; çevrilmeyen metin İngilizce kalır.|Die Oberfläche ist lokalisiert. Vollständige Rezeptübersetzungen benötigen ein Sprachpaket; nicht übersetzte Texte bleiben englisch.
+Interface and common ingredient terminology are built in. Full recipe wording requires a reviewed translation pack.|Sučelje i uobičajeni sastojci su ugrađeni. Potpun tekst recepta zahtijeva pregledani jezički paket.|Arayüz ve yaygın malzemeler dahildir. Tarif metninin tamamı için incelenmiş dil paketi gerekir.|Oberfläche und gängige Zutaten sind enthalten. Vollständige Rezepte benötigen ein geprüftes Sprachpaket.
+English original is complete.|Engleski original je potpun.|İngilizce orijinal tamdır.|Englisches Original ist vollständig.
+Browse the real catalogue ingredient index and reviewed culinary guides.|Pregledajte indeks sastojaka kataloga i provjerene kulinarske vodiče.|Katalog malzeme dizinini ve hazırlanmış mutfak rehberlerini inceleyin.|Katalogzutaten und geprüfte Küchenhinweise durchsuchen.
+Review dates you entered for your pantry, fridge and freezer. Never use an expiry estimate as a food-safety determination.|Pregledajte datume za ostavu, frižider i zamrzivač. Procjena roka nije dokaz sigurnosti hrane.|Kiler, buzdolabı ve dondurucu tarihlerini inceleyin. Tahmini tarihi gıda güvenliği kanıtı olarak kullanmayın.|Überprüfe Vorrats- und Kühldaten. Ein geschätztes Datum ist kein Nachweis der Lebensmittelsicherheit.
+Import structured recipe text, JSON or website metadata into a reviewed private draft.|Uvezite tekst recepta, JSON ili metapodatke stranice u lični nacrt.|Tarif metni, JSON veya site meta verilerini özel taslağa aktarın.|Strukturierten Rezepttext, JSON oder Webseitenmetadaten in privaten Entwurf importieren.`;
+for(let line of extraUi.split('\n')){let [k,...v]=line.split('|');if(v.length===3)for(const [i,l] of ['bs','tr','de'].entries())dict[l][k]=v[i]}
+const ingredientsLabel='Ingredients (quantity | unit | name)';
+dict.bs[ingredientsLabel]='Sastojci (količina | jedinica | naziv)';
+dict.tr[ingredientsLabel]='Malzemeler (miktar | birim | ad)';
+dict.de[ingredientsLabel]='Zutaten (Menge | Einheit | Name)';
+const terms=`chocolate whey|čokoladni whey|çikolatalı whey|Schoko-Whey
+vanilla whey|whey od vanilije|vanilyalı whey|Vanille-Whey
+unflavoured whey|whey bez okusa|aromasız whey|neutrales Whey
+whey|whey protein|whey protein|Molkenprotein
+protein|proteinski|proteinli|Protein
+flour|brašno|un|Mehl
+cocoa powder|kakao u prahu|kakao tozu|Kakaopulver
+cocoa|kakao|kakao|Kakao
+eggs|jaja|yumurta|Eier
+egg whites|bjelanjci|yumurta akı|Eiweiß
+egg yolks|žumanjci|yumurta sarısı|Eigelb
+egg white|bjelance|yumurta akı|Eiweiß
+egg yolk|žumance|yumurta sarısı|Eigelb
+egg|jaje|yumurta|Ei
+dark chocolate chips|komadići tamne čokolade|bitter damla çikolata|dunkle Schokotropfen
+white chocolate chips|komadići bijele čokolade|beyaz damla çikolata|weiße Schokotropfen
+milk chocolate chips|komadići mliječne čokolade|sütlü damla çikolata|Vollmilch-Schokotropfen
+chocolate chips|komadići čokolade|damla çikolata|Schokotropfen
+dark chocolate|tamna čokolada|bitter çikolata|Zartbitterschokolade
+milk chocolate|mliječna čokolada|sütlü çikolata|Vollmilchschokolade
+white chocolate|bijela čokolada|beyaz çikolata|weiße Schokolade
+chocolate|čokolada|çikolata|Schokolade
+sunflower oil|suncokretovo ulje|ayçiçek yağı|Sonnenblumenöl
+olive oil|maslinovo ulje|zeytinyağı|Olivenöl
+coconut oil|kokosovo ulje|Hindistan cevizi yağı|Kokosöl
+sesame oil|sezamovo ulje|susam yağı|Sesamöl
+oil|ulje|yağ|Öl
+milk|mlijeko|süt|Milch
+water|voda|su|Wasser
+baking powder|prašak za pecivo|kabartma tozu|Backpulver
+baking soda|soda bikarbona|karbonat|Natron
+salt and pepper|so i biber|tuz ve karabiber|Salz und Pfeffer
+salt|so|tuz|Salz
+black pepper|crni biber|karabiber|schwarzer Pfeffer
+pepper|biber|biber|Pfeffer
+liquid sweetener|tečni zaslađivač|sıvı tatlandırıcı|flüssiger Süßstoff
+sweetener|zaslađivač|tatlandırıcı|Süßstoff
+powdered sugar|šećer u prahu|pudra şekeri|Puderzucker
+icing sugar|šećer u prahu|pudra şekeri|Puderzucker
+brown sugar|smeđi šećer|esmer şeker|brauner Zucker
+white sugar|bijeli šećer|beyaz şeker|weißer Zucker
+sugar|šećer|şeker|Zucker
+butter|maslac|tereyağı|Butter
+alcohol-free vanilla aroma|bezalkoholna aroma vanilije|alkolsüz vanilya aroması|alkoholfreies Vanillearoma
+alcohol-free vanilla extract|bezalkoholni ekstrakt vanilije|alkolsüz vanilya özütü|alkoholfreier Vanilleextrakt
+vanilla sugar|vanilin šećer|vanilyalı şeker|Vanillezucker
+vanilla|vanilija|vanilya|Vanille
+honey|med|bal|Honig
+oats|zobene pahuljice|yulaf|Haferflocken
+peanut butter|kikiriki maslac|fıstık ezmesi|Erdnussbutter
+peanuts|kikiriki|yer fıstığı|Erdnüsse
+caramel sauce|karamel umak|karamel sos|Karamellsoße
+salted caramel|slani karamel|tuzlu karamel|Salzkaramell
+caramel|karamel|karamel|Karamell
+strawberries|jagode|çilek|Erdbeeren
+strawberry|jagoda|çilek|Erdbeere
+raspberries|maline|ahududu|Himbeeren
+raspberry|malina|ahududu|Himbeere
+blueberries|borovnice|yaban mersini|Heidelbeeren
+berries|bobičasto voće|orman meyveleri|Beeren
+ice|led|buz|Eis
+cottage cheese|svježi zrnati sir|lor peyniri|Hüttenkäse
+cream cheese|krem sir|krem peynir|Frischkäse
+greek yogurt|grčki jogurt|Yunan yoğurdu|griechischer Joghurt
+plain yogurt|obični jogurt|sade yoğurt|Naturjoghurt
+yogurt|jogurt|yoğurt|Joghurt
+skyr|skyr|skyr|Skyr
+mayonnaise|majoneza|mayonez|Mayonnaise
+mustard|senf|hardal|Senf
+lemon juice|limunov sok|limon suyu|Zitronensaft
+lime juice|sok limete|misket limonu suyu|Limettensaft
+lemon zest|limunova korica|limon kabuğu rendesi|Zitronenabrieb
+lemon|limun|limon|Zitrone
+garlic powder|bijeli luk u prahu|sarımsak tozu|Knoblauchpulver
+onion powder|luk u prahu|soğan tozu|Zwiebelpulver
+garlic|bijeli luk|sarımsak|Knoblauch
+onion|luk|soğan|Zwiebel
+ketchup|kečap|ketçap|Ketchup
+pickle juice|sok kiselih krastavaca|turşu suyu|Gurkenwasser
+pickles|kiseli krastavci|turşu|Gewürzgurken
+smoked paprika|dimljena paprika|füme toz biber|geräuchertes Paprikapulver
+paprika|paprika|toz biber|Paprika
+xanthan gum|ksantan guma|ksantan gam|Xanthan
+cornstarch|kukuruzni škrob|mısır nişastası|Maisstärke
+heavy cream|slatko vrhnje|krema|Sahne
+whipping cream|vrhnje za šlag|çırpma kreması|Schlagsahne
+sour cream|kiselo vrhnje|ekşi krema|saure Sahne
+cream|vrhnje|krema|Sahne
+dill|kopar|dereotu|Dill
+parsley|peršun|maydanoz|Petersilie
+tomato passata|pasirani paradajz|domates püresi|passierte Tomaten
+apple cider vinegar|jabukovo sirće|elma sirkesi|Apfelessig
+hot sauce|ljuti umak|acı sos|scharfe Soße
+cheddar|cheddar|çedar|Cheddar
+hazelnuts|lješnjaci|fındık|Haselnüsse
+pistachios|pistacije|Antep fıstığı|Pistazien
+pistachio|pistacija|Antep fıstığı|Pistazie
+walnuts|orasi|ceviz|Walnüsse
+almonds|bademi|badem|Mandeln
+skimmed milk powder|obrano mlijeko u prahu|yağsız süt tozu|Magermilchpulver
+toffee aroma|aroma toffee|toffee aroması|Toffeearoma
+toffee|toffee karamela|toffee|Toffee
+cayenne|kajenski biber|acı kırmızı biber|Cayennepfeffer
+cinnamon|cimet|tarçın|Zimt
+cucumber|krastavac|salatalık|Gurke
+tomatoes|paradajz|domates|Tomaten
+tomato|paradajz|domates|Tomate
+coconut milk|kokosovo mlijeko|Hindistan cevizi sütü|Kokosmilch
+desiccated coconut|kokosove mrvice|Hindistan cevizi rendesi|Kokosraspeln
+coconut|kokos|Hindistan cevizi|Kokos
+ricotta|ricotta|ricotta|Ricotta
+mascarpone|mascarpone|mascarpone|Mascarpone
+halal gelatin|halal želatina|helal jelatin|Halal-Gelatine
+gelatin|želatina|jelatin|Gelatine
+carrots|mrkva|havuç|Karotten
+carrot|mrkva|havuç|Karotte
+apples|jabuke|elma|Äpfel
+apple|jabuka|elma|Apfel
+bananas|banane|muz|Bananen
+banana|banana|muz|Banane
+peaches|breskve|şeftali|Pfirsiche
+pears|kruške|armut|Birnen
+dates|hurme|hurma|Datteln
+raisins|grožđice|kuru üzüm|Rosinen
+cherries|višnje|vişne|Kirschen
+rice|riža|pirinç|Reis
+pasta|tjestenina|makarna|Nudeln
+bread|hljeb|ekmek|Brot
+breadcrumbs|prezle|galeta unu|Semmelbrösel
+dry yeast|suhi kvasac|kuru maya|Trockenhefe
+instant yeast|instant kvasac|instant maya|Instanthefe
+yeast|kvasac|maya|Hefe
+chicken breast|pileća prsa|tavuk göğsü|Hähnchenbrust
+chicken|piletina|tavuk|Hähnchen
+turkey breast|pureća prsa|hindi göğsü|Putenbrust
+turkey|puretina|hindi|Pute
+minced beef|mljevena junetina|dana kıyma|Rinderhackfleisch
+beef mince|mljevena junetina|dana kıyma|Rinderhackfleisch
+beef|junetina|dana eti|Rindfleisch
+salmon|losos|somon|Lachs
+tuna|tuna|ton balığı|Thunfisch
+shrimp|škampi|karides|Garnelen
+cod|bakalar|morina|Kabeljau
+broccoli|brokula|brokoli|Brokkoli
+spinach|špinat|ıspanak|Spinat
+green beans|mahune|taze fasulye|grüne Bohnen
+beans|grah|fasulye|Bohnen
+chickpeas|slanutak|nohut|Kichererbsen
+peas|grašak|bezelye|Erbsen
+corn|kukuruz|mısır|Mais
+potatoes|krompir|patates|Kartoffeln
+potato|krompir|patates|Kartoffel
+soy sauce|soja umak|soya sosu|Sojasoße
+ginger|đumbir|zencefil|Ingwer
+sesame seeds|sezam|susam|Sesam
+parmesan|parmezan|parmesan|Parmesan
+mozzarella|mozzarella|mozzarella|Mozzarella
+cheese|sir|peynir|Käse
+olives|masline|zeytin|Oliven
+oregano|origano|kekik|Oregano
+cumin|kumin|kimyon|Kreuzkümmel
+lettuce|zelena salata|marul|Salat
+pesto|pesto|pesto|Pesto
+brownies|brownies|brownie|Brownies
+brownie|brownie|brownie|Brownie
+cookies|keksi|kurabiye|Kekse
+cookie|keks|kurabiye|Keks
+bars|pločice|barlar|Riegel
+bar|pločica|bar|Riegel
+cake|kolač|kek|Kuchen
+cheesecake|cheesecake|cheesecake|Käsekuchen
+pudding|puding|puding|Pudding
+smoothie|smoothie|smoothie|Smoothie
+muffins|muffini|muffin|Muffins
+pancakes|palačinke|pankek|Pfannkuchen
+ice cream|sladoled|dondurma|Eis
+sauce|umak|sos|Soße
+salad|salata|salata|Salat
+sandwich|sendvič|sandviç|Sandwich
+soup|supa|çorba|Suppe
+wrap|wrap|dürüm|Wrap
+bowl|zdjela|kase|Bowl
+bread pudding|puding od hljeba|ekmek pudingi|Brotpudding
+doughnuts|krofne|donut|Donuts
+mousse|mousse|mus|Mousse
+tart|tart|tart|Tarte
+pie|pita|turta|Kuchen
+fudgy|sočni|yoğun kıvamlı|saftig
+cakey|poput kolača|kek kıvamlı|kuchenartig
+chewy|žvakasti|çiğnenebilir|zäh
+fluffy|pahuljasti|yumuşak|luftig
+crispy|hrskavi|çıtır|knusprig
+creamy|kremasti|kremalı|cremig
+simple|jednostavni|basit|einfach
+regular|obični|normal|normal
+original|originalni|orijinal|Original
+baked|pečeni|fırında|gebacken
+frozen|zamrznuti|dondurulmuş|gefroren
+homemade|domaći|ev yapımı|hausgemacht
+with|sa|ile|mit
+without|bez|olmadan|ohne
+and|i|ve|und
+optional|opcionalno|isteğe bağlı|optional
+estimated|procijenjeno|tahmini|geschätzt
+batter|smjesa|hamur|Teig
+dough|tijesto|hamur|Teig
+filling|nadjev|iç dolgu|Füllung
+topping|preljev|üst malzeme|Topping
+fresh|svježi|taze|frisch
+chopped|sjeckani|doğranmış|gehackt
+melted|otopljeni|eritilmiş|geschmolzen
+cooked|kuhani|pişmiş|gekocht
+drained|ocijeđeni|süzülmüş|abgetropft
+lean|nemasni|az yağlı|mager
+plain|obični|sade|natur
+thick|gusti|koyu kıvamlı|dick
+sweetened|zaslađeni|şekerli|gesüßt
+halal|halal|helal|halal`;
+const glossary={bs:{},tr:{},de:{}};
+for(let line of terms.split('\n')){const [k,...v]=line.split('|');if(v.length===3)for(const [i,l] of ['bs','tr','de'].entries())glossary[l][k]=v[i]}
+const languages=['bs','tr','de'], langKey='rv-display-lang-v2';
+let lang='en';try{lang=JSON.parse(localStorage.getItem('rv-plus-personal-v1')||'{}').lang||localStorage.getItem(langKey)||'en'}catch{}
+const packs={bs:{},tr:{},de:{}};
+try{for(let l of languages)Object.assign(packs[l],JSON.parse(localStorage.getItem('rv-locale-pack-'+l)||'{}'))}catch{}
+const seen=new WeakMap(), ats=new WeakMap(), publicTerms=new Set(), publicNames=new Set();
+const norm=s=>String(s||'').trim();
+function t(s,l=lang){s=String(s??'');if(l==='en'||!dict[l])return s;
+ const clean=s.trim(),v=(Object.hasOwn(packs[l],clean)?packs[l][clean]:null)||(Object.hasOwn(dict[l],clean)?dict[l][clean]:null)||(Object.hasOwn(glossary[l],clean.toLowerCase())?glossary[l][clean.toLowerCase()]:null);
+ if(v)return s.replace(clean,()=>v);
+ // Translate known dynamic labels without changing counts / units.
+ let m=clean.match(/^(\d+) of (\d+) recipes and ideas$/);
+ if(m){let z={bs:m[1]+' od '+m[2]+' recepata i ideja',tr:m[2]+' tarif ve fikirden '+m[1]+' tanesi',de:m[1]+' von '+m[2]+' Rezepten und Ideen'}[l];return s.replace(clean,()=>z)}
+ m=clean.match(/^(All recipes|Sweet|Savory) \((\d+)\)$/);if(m)return s.replace(clean,()=>t(m[1],l)+' ('+m[2]+')');
+ m=clean.match(/^Step (\d+) \/ (\d+)$/);if(m)return s.replace(clean,()=>({bs:'Korak',tr:'Adım',de:'Schritt'}[l])+' '+m[1]+' / '+m[2]);
+ if(clean.includes(' · ')){let z=clean.split(' · ').map(x=>t(x,l)).join(' · ');if(z!==clean)return s.replace(clean,()=>z)}
+ m=clean.match(/^(\d+) main ingredients$/);if(m)return s.replace(clean,()=>m[1]+' '+({bs:'glavnih sastojaka',tr:'ana malzeme',de:'Hauptzutaten'}[l]));
+ m=clean.match(/^(\d+) recipes$/);if(m)return s.replace(clean,()=>m[1]+' '+({bs:'recepata',tr:'tarif',de:'Rezepte'}[l]));
+ m=clean.match(/^(\d+) results$/);if(m)return s.replace(clean,()=>m[1]+' '+({bs:'rezultata',tr:'sonuç',de:'Ergebnisse'}[l]));
+ m=clean.match(/^Browse (\d+) recipes, plan your next batch and bring your kitchen together\.$/);if(m)return s.replace(clean,()=>({bs:'Pregledajte '+m[1]+' recepata, planirajte količine i organizujte kuhinju.',tr:m[1]+' tarife göz atın, sonraki miktarı planlayın ve mutfağınızı düzenleyin.',de:'Entdecke '+m[1]+' Rezepte, plane deine nächste Menge und organisiere deine Küche.'}[l]));
+ if(publicTerms.has(clean)||publicNames.has(clean))return lexical(s,l);
+ return s;
+}
+function lexical(s,l){const g=glossary[l];if(!g||!s)return s;const keys=Object.keys(g).sort((a,b)=>b.length-a.length);let pattern=keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');return s.replace(new RegExp('(?<![\\p{L}])(?:'+pattern+')(?![\\p{L}])','giu'),x=>{let v=g[x.toLowerCase()];return /^[A-Z]/.test(x)?v[0].toUpperCase()+v.slice(1):v})}
+function register(rs){for(let r of rs||[]){if(r?.name)publicNames.add(r.name);for(let i of r?.ingredients||[])if(i.name)publicTerms.add(i.name)}}
+function field(s,l=lang){return t(s,l)}
+function replaceNode(node){const raw=node.nodeValue;if(!raw||!raw.trim())return;const prev=seen.get(node),original=prev&&raw===prev.result?prev.original:raw;const result=t(original);seen.set(node,{original,result});if(raw!==result)node.nodeValue=result;}
+function translate(root=document.body){if(!root)return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){let p=n.parentElement;if(!p||p.closest('script,style,textarea,code,pre,[contenteditable],[data-no-translate]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});let n;while(n=walker.nextNode()){let p=n.parentElement;if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.value=p.textContent;replaceNode(n)}
+ const selector='[placeholder],[aria-label],[title]';const els=[...(root.matches?.(selector)?[root]:[]),...(root.querySelectorAll?.(selector)||[])];
+ for(let e of els){if(e.closest('[data-no-translate]'))continue;let old=ats.get(e)||{};for(let k of ['placeholder','aria-label','title'])if(e.hasAttribute(k)){let raw=e.getAttribute(k),orig=old[k]&&old[k].result===raw?old[k].original:raw,result=t(orig);old[k]={original:orig,result};if(raw!==result)e.setAttribute(k,result)}ats.set(e,old)}
+}
+let pending=false;function refresh(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;translate(document.body)})}
+function setLanguage(l){lang=['en',...languages].includes(l)?l:'en';document.documentElement.lang=lang;try{localStorage.setItem(langKey,lang)}catch{}refresh()}
+function applyPack(l,pack,save=true){if(!languages.includes(l)||!pack||Array.isArray(pack)||typeof pack!=='object')throw Error('Expected a language pack object.');let accepted=0;for(let [k,v] of Object.entries(pack)){if(!['__proto__','prototype','constructor'].includes(k)&&typeof k==='string'&&typeof v==='string'&&k.length<=16000&&v.length<=20000&&v.trim()){packs[l][k]=v;accepted++}}if(save){try{localStorage.setItem('rv-locale-pack-'+l,JSON.stringify(packs[l]))}catch{throw Error('Browser storage is full. Download your pack and publish it as a static file instead.')}}refresh();return accepted}
+function coverage(strings,l){let a=[...new Set(strings.filter(Boolean))];return {total:a.length,translated:a.filter(x=>l==='en'||packs[l]?.[x]||dict[l]?.[x]).length}}
+window.RV_LANG={t,field,register,refresh,setLanguage,applyPack,coverage,get lang(){return lang},getPack:l=>({...packs[l]}),dict};
+setLanguage(lang);
+const obs=new MutationObserver(()=>refresh());obs.observe(document.body,{childList:true,subtree:true,characterData:true});
+})();

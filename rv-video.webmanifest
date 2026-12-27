@@ -1,5 +1,26 @@
 {
- "name":"Recipe Vault", "short_name":"Recipe Vault", "id":"./", "start_url":"./", "scope":"./", "display":"standalone", "background_color":"#121212", "theme_color":"#221e19",
- "icons":[{"src":"rv-icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"rv-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}],
- "share_target":{"action":"rv-video-share","method":"POST","enctype":"multipart/form-data","params":{"title":"title","text":"text","url":"url","files":[{"name":"media","accept":["video/*","image/jpeg","image/png","image/webp"]}]}}
+  "id": "./",
+  "name": "Recipe Vault",
+  "short_name": "Recipe Vault",
+  "description": "Your personal cookbook and kitchen workspace.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#191512",
+  "theme_color": "#191512",
+  "icons": [
+    {"src":"rv-app-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"rv-app-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ],
+  "share_target": {
+    "action": "rv-video-share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [{"name":"media","accept":["video/*","image/jpeg","image/png","image/webp"]}]
+    }
+  }
 }
