@@ -1,7 +1,72 @@
 /* Display-only localization; original recipe IDs, data, unit values and private workspace are unchanged. */
 (()=>{
 'use strict';
-const rows=`Recipe shelf|Moja polica recepata|Tarif rafım|Rezeptregal
+const rows=`Public catalogue|Javni katalog|Herkese açık katalog|Öffentlicher Katalog
+PUBLIC CATALOGUE|JAVNI KATALOG|HERKESE AÇIK KATALOG|ÖFFENTLICHER KATALOG
+My private tracker|Moje privatno praćenje|Özel takip listem|Meine private Beobachtungsliste
+Supplement Finder|Pronalazač suplemenata|Takviye bulucu|Supplement-Finder
+Bulk import|Masovni uvoz|Toplu içe aktarma|Massenimport
+Categories|Kategorije|Kategoriler|Kategorien
+Listings|Ponude|İlanlar|Angebote
+Markets|Tržišta|Pazarlar|Märkte
+Search product or retailer|Pretraži proizvod ili prodavca|Ürün veya satıcı ara|Produkt oder Händler suchen
+Delivery market|Tržište dostave|Teslimat pazarı|Lieferland
+All markets|Sva tržišta|Tüm pazarlar|Alle Märkte
+Availability at source|Dostupnost na izvoru|Kaynakta stok durumu|Verfügbarkeit an der Quelle
+Sort within comparable groups|Sortiraj unutar uporedivih grupa|Karşılaştırılabilir gruplarda sırala|Innerhalb vergleichbarer Gruppen sortieren
+Unit price|Jedinična cijena|Birim fiyat|Einheitspreis
+Package price|Cijena pakovanja|Paket fiyatı|Packungspreis
+Product + shipping estimate|Procjena proizvoda i dostave|Tahmini ürün + kargo|Produkt + geschätzter Versand
+Observation date|Datum pregleda|Gözlem tarihi|Beobachtungsdatum
+Apply filters|Primijeni filtere|Filtreleri uygula|Filter anwenden
+Clear filters|Poništi filtere|Filtreleri temizle|Filter zurücksetzen
+Product + shipping|Proizvod + dostava|Ürün + kargo|Produkt + Versand
+Shipping source|Izvor dostave|Kargo kaynağı|Versandquelle
+Retailer listing ↗|Ponuda prodavca ↗|Satıcı ilanı ↗|Händlerangebot ↗
+Save to private|Sačuvaj privatno|Özel listeye kaydet|Privat speichern
+Recorded price history|Zabilježena historija cijena|Kayıtlı fiyat geçmişi|Aufgezeichneter Preisverlauf
+Prepare search prompt|Pripremi upit|Arama istemini hazırla|Suchanfrage vorbereiten
+Product or package preferences|Preferencije proizvoda ili pakovanja|Ürün veya paket tercihleri|Produkt- oder Packungswünsche
+Copy prompt|Kopiraj upit|İstemi kopyala|Prompt kopieren
+Open ChatGPT ↗|Otvori ChatGPT ↗|ChatGPT'yi aç ↗|ChatGPT öffnen ↗
+Structured public catalogue import|Strukturirani uvoz javnog kataloga|Yapılandırılmış katalog içe aktarma|Strukturierter Katalogimport
+Paste research JSON|Zalijepi JSON istraživanja|Araştırma JSON'unu yapıştır|Recherche-JSON einfügen
+Validate and preview|Provjeri i pregledaj|Doğrula ve önizle|Validieren und vorschauen
+Review imported observations|Pregled uvezenih ponuda|İçe aktarılan gözlemleri incele|Importierte Beobachtungen prüfen
+Check product|Provjeri proizvod|Ürünü kontrol et|Produkt prüfen
+Check shipping|Provjeri dostavu|Kargoyu kontrol et|Versand prüfen
+Back to import|Nazad na uvoz|İçe aktarmaya dön|Zurück zum Import
+Download reviewed catalogue JS|Preuzmi provjereni katalog JS|İncelenen katalog JS dosyasını indir|Geprüften Katalog als JS herunterladen
+All three markets|Sva tri tržišta|Üç pazarın tümü|Alle drei Märkte
+Order button shown|Prikazano dugme za narudžbu|Sipariş düğmesi mevcut|Bestellschaltfläche sichtbar
+Not verified|Nije potvrđeno|Doğrulanmadı|Nicht bestätigt
+Unconfirmed|Nepotvrđeno|Onaylanmadı|Unbestätigt
+Whey protein|Protein sirutke|Whey proteini|Molkenprotein
+Whey isolate|Izolat sirutke|Whey izolatı|Molkenproteinisolat
+Plant protein|Biljni protein|Bitkisel protein|Pflanzenprotein
+Casein|Kazein|Kazein|Kasein
+Creatine|Kreatin|Kreatin|Kreatin
+Essential amino acids (EAA)|Esencijalne aminokiseline (EAA)|Esansiyel amino asitler (EAA)|Essenzielle Aminosäuren (EAA)
+Branched-chain amino acids (BCAA)|Aminokiseline razgranatog lanca (BCAA)|Dallı zincirli amino asitler (BCAA)|Verzweigtkettige Aminosäuren (BCAA)
+Glutamine|Glutamin|Glutamin|Glutamin
+Electrolytes|Elektroliti|Elektrolitler|Elektrolyte
+Collagen|Kolagen|Kolajen|Kollagen
+Multivitamins|Multivitamini|Multivitaminler|Multivitamine
+Vitamin D3 + K2|Vitamin D3 + K2|D3 + K2 vitamini|Vitamin D3 + K2
+Magnesium|Magnezij|Magnezyum|Magnesium
+Zinc|Cink|Çinko|Zink
+Calcium|Kalcij|Kalsiyum|Calcium
+Iron|Željezo|Demir|Eisen
+Selenium|Selen|Selenyum|Selen
+Probiotics|Probiotici|Probiyotikler|Probiotika
+Psyllium & fiber|Psyllium i vlakna|Psyllium ve lif|Flohsamen und Ballaststoffe
+Oats|Zob|Yulaf|Hafer
+Rice cereal / cream of rice|Rižina kaša|Pirinç lapası|Reisbrei
+Maltodextrin|Maltodekstrin|Maltodekstrin|Maltodextrin
+Protein bars|Proteinske pločice|Protein barları|Proteinriegel
+Nut butter|Maslac od orašastih plodova|Kuruyemiş ezmesi|Nussmus
+Chia seeds|Chia sjemenke|Chia tohumu|Chiasamen
+Recipe shelf|Moja polica recepata|Tarif rafım|Rezeptregal
 My recipe shelf|Moja polica recepata|Tarif rafım|Mein Rezeptregal
 Favorites|Omiljeni|Favoriler|Favoriten
 Recently viewed|Nedavno pregledano|Son görüntülenenler|Zuletzt angesehen
