@@ -1,7 +1,27 @@
 /* Display-only localization; original recipe IDs, data, unit values and private workspace are unchanged. */
 (()=>{
 'use strict';
-const rows=`Public catalogue|Javni katalog|Herkese açık katalog|Öffentlicher Katalog
+const rows=`Bulk quantities up to 5 kg|Veće količine do 5 kg|5 kg'a kadar toplu miktarlar|Großmengen bis 5 kg
+All listings|Sve ponude|Tüm ilanlar|Alle Angebote
+Bulk quantity comparison|Poređenje većih količina|Toplu miktar karşılaştırması|Großmengenvergleich
+Quantity unit|Jedinica količine|Miktar birimi|Mengeneinheit
+Weight (grams)|Težina (grami)|Ağırlık (gram)|Gewicht (Gramm)
+Packaged tablet/capsule/item count|Broj tableta, kapsula ili komada|Tablet, kapsül veya adet sayısı|Anzahl Tabletten, Kapseln oder Stück
+Volume (millilitres)|Zapremina (mililitri)|Hacim (mililitre)|Volumen (Milliliter)
+Maximum quantity (g, pcs or ml)|Maksimalna količina (g, kom ili ml)|En fazla miktar (g, adet veya ml)|Höchstmenge (g, Stück oder ml)
+Purchase format|Oblik kupovine|Satın alma biçimi|Kaufformat
+Whole-pack combinations|Kombinacije cijelih pakovanja|Tam paket kombinasyonları|Kombinationen ganzer Packungen
+One package / listed bundle|Jedno pakovanje ili paket ponude|Tek paket veya set|Eine Packung / gelistetes Set
+Sort comparisons|Sortiraj poređenja|Karşılaştırmaları sırala|Vergleiche sortieren
+Closest to target, then lowest subtotal|Najbliže cilju, zatim najniža cijena|Hedefe en yakın, sonra en düşük tutar|Nächste Zielmenge, dann niedrigste Zwischensumme
+Lowest price per unit|Najniža jedinična cijena|En düşük birim fiyat|Niedrigster Einheitspreis
+Maximum product budget (native currency, optional)|Maksimalni budžet (lokalna valuta, neobavezno)|Azami ürün bütçesi (yerel para, isteğe bağlı)|Maximales Produktbudget (Landeswährung, optional)
+Compare quantities|Uporedi količine|Miktarları karşılaştır|Mengen vergleichen
+Price evidence|Dokaz cijene|Fiyat kaynağı|Preisnachweis
+Checkout required|Provjeri na blagajni|Ödeme ekranında kontrol et|Kasse prüfen
+Exact target quantity|Tačna ciljna količina|Tam hedef miktarı|Exakte Zielmenge
+All except out of stock|Sve osim nedostupnih|Stokta olmayanlar hariç tümü|Alle außer nicht verfügbaren
+Public catalogue|Javni katalog|Herkese açık katalog|Öffentlicher Katalog
 PUBLIC CATALOGUE|JAVNI KATALOG|HERKESE AÇIK KATALOG|ÖFFENTLICHER KATALOG
 My private tracker|Moje privatno praćenje|Özel takip listem|Meine private Beobachtungsliste
 Supplement Finder|Pronalazač suplemenata|Takviye bulucu|Supplement-Finder
