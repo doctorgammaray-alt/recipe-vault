@@ -1,7 +1,71 @@
 /* Display-only localization; original recipe IDs, data, unit values and private workspace are unchanged. */
 (()=>{
 'use strict';
-const rows=`Smart Substitution Engine|Pametne zamjene sastojaka|Akıllı malzeme alternatifleri|Intelligenter Zutatenersatz
+const rows=`Recipe shelf|Moja polica recepata|Tarif rafım|Rezeptregal
+My recipe shelf|Moja polica recepata|Tarif rafım|Mein Rezeptregal
+Favorites|Omiljeni|Favoriler|Favoriten
+Recently viewed|Nedavno pregledano|Son görüntülenenler|Zuletzt angesehen
+Clear history|Obriši historiju|Geçmişi temizle|Verlauf löschen
+Recipe finder|Pronalazač recepata|Tarif bulucu|Rezeptfinder
+Search recipes or ingredients|Pretraži recepte ili sastojke|Tarif veya malzeme ara|Rezepte oder Zutaten suchen
+Search recipes or ingredients…|Pretraži recepte ili sastojke…|Tarif veya malzeme ara…|Rezepte oder Zutaten suchen…
+All recipes|Svi recepti|Tüm tarifler|Alle Rezepte
+All categories|Sve kategorije|Tüm kategoriler|Alle Kategorien
+Show more recipes|Prikaži više recepata|Daha fazla tarif göster|Mehr Rezepte anzeigen
+No matching recipes.|Nema odgovarajućih recepata.|Eşleşen tarif yok.|Keine passenden Rezepte.
+Find recipes|Pronađi recepte|Tarifleri bul|Rezepte finden
+Include ingredients (comma separated)|Uključi sastojke (odvojene zarezom)|İçerilecek malzemeler (virgülle ayırın)|Zutaten einschließen (Kommas)
+Exclude ingredients (comma separated)|Isključi sastojke (odvojene zarezom)|Hariç tutulacak malzemeler (virgülle ayırın)|Zutaten ausschließen (Kommas)
+Maximum minutes|Najviše minuta|En fazla dakika|Maximale Minuten
+Equipment mentioned|Navedena oprema|Belirtilen ekipman|Genannte Ausstattung
+Favorites only|Samo omiljeni|Yalnızca favoriler|Nur Favoriten
+Add favorite|Dodaj u omiljene|Favoriye ekle|Zu Favoriten hinzufügen
+Remove favorite|Ukloni iz omiljenih|Favoriden çıkar|Aus Favoriten entfernen
+More tools|Više alata|Diğer araçlar|Weitere Werkzeuge
++ Add ingredient|+ Dodaj sastojak|+ Malzeme ekle|+ Zutat hinzufügen
+Toggle text editor|Prebaci uređivač teksta|Metin düzenleyiciyi aç/kapat|Texteditor umschalten
+Pan converter|Pretvarač kalupa|Kalıp dönüştürücü|Backform-Umrechner
+Baking pan converter|Pretvarač kalupa za pečenje|Pişirme kalıbı dönüştürücü|Backform-Umrechner
+Original shape|Originalni oblik|Orijinal şekil|Ursprüngliche Form
+New shape|Novi oblik|Yeni şekil|Neue Form
+Calculate scaling|Izračunaj skaliranje|Ölçeklemeyi hesapla|Skalierung berechnen
+Review scaled recipe in Studio|Pregledaj skalirani recept u studiju|Ölçekli tarifi stüdyoda incele|Skaliertes Rezept im Studio prüfen
+Kitchen timers|Kuhinjski tajmeri|Mutfak zamanlayıcıları|Küchentimer
+Additional kitchen timers|Dodatni kuhinjski tajmeri|Ek mutfak zamanlayıcıları|Zusätzliche Küchentimer
+Timer name|Naziv tajmera|Zamanlayıcı adı|Timername
+Start timer|Pokreni tajmer|Zamanlayıcıyı başlat|Timer starten
+Running|U toku|Çalışıyor|Läuft
+Paused|Pauzirano|Duraklatıldı|Pausiert
+Finished|Završeno|Tamamlandı|Beendet
+Pantry quantities|Količine u ostavi|Kiler miktarları|Vorratsmengen
+Measured stock|Izmjerene zalihe|Ölçülen stok|Gemessener Vorrat
+Amount on hand|Dostupna količina|Eldeki miktar|Vorhandene Menge
+Set quantity|Postavi količinu|Miktarı ayarla|Menge festlegen
+Recipe shortages|Nedostajući sastojci recepta|Tarif eksikleri|Fehlende Rezeptzutaten
+Check quantities|Provjeri količine|Miktarları kontrol et|Mengen prüfen
+Add shortages to shopping list|Dodaj nedostatke na listu kupovine|Eksikleri alışveriş listesine ekle|Fehlmengen zur Einkaufsliste
+Meal plan shopping|Kupovina za plan obroka|Öğün planı alışverişi|Einkauf für den Essensplan
+Calculate list|Izračunaj listu|Listeyi hesapla|Liste berechnen
+Add consolidated list|Dodaj objedinjenu listu|Birleştirilmiş listeyi ekle|Zusammengefasste Liste hinzufügen
+Version differences|Razlike verzija|Sürüm farkları|Versionsunterschiede
+Recipe version differences|Razlike verzija recepata|Tarif sürüm farkları|Rezeptversionsunterschiede
+Compare with|Uporedi sa|Şununla karşılaştır|Vergleichen mit
+Show differences|Prikaži razlike|Farkları göster|Unterschiede anzeigen
+Preparation changes|Promjene pripreme|Hazırlama değişiklikleri|Zubereitungsänderungen
+Delivery comparison|Poređenje dostave|Teslimat karşılaştırması|Versandvergleich
+International delivery comparison|Međunarodno poređenje dostave|Uluslararası teslimat karşılaştırması|Internationaler Versandvergleich
+Compare recorded offers|Uporedi zabilježene ponude|Kayıtlı teklifleri karşılaştır|Erfasste Angebote vergleichen
+Number of packages|Broj paketa|Paket sayısı|Paketanzahl
+Compare in currency|Uporedi u valuti|Karşılaştırma para birimi|Vergleichswährung
+Price watch|Praćenje cijena|Fiyat takibi|Preisbeobachtung
+Price watch dashboard|Pregled praćenja cijena|Fiyat takip paneli|Preisbeobachtungsübersicht
+Watch targets|Ciljevi praćenja|Takip hedefleri|Preisziele
+Targets reached|Dosegnuti ciljevi|Ulaşılan hedefler|Erreichte Ziele
+Edit target|Uredi cilj|Hedefi düzenle|Ziel bearbeiten
+Remove watch|Ukloni praćenje|Takibi kaldır|Beobachtung entfernen
+Save target|Sačuvaj cilj|Hedefi kaydet|Ziel speichern
+Target reached|Cilj dosegnut|Hedefe ulaşıldı|Ziel erreicht
+Smart Substitution Engine|Pametne zamjene sastojaka|Akıllı malzeme alternatifleri|Intelligenter Zutatenersatz
 Find an alternative based on the actual recipe, ingredient role and your preferences.|Pronađite zamjenu prema receptu, ulozi sastojka i vašim željama.|Tarife, malzemenin işlevine ve tercihlerinize göre alternatif bulun.|Finde einen Ersatz passend zum Rezept, zur Funktion der Zutat und deinen Vorlieben.
 Choose what to replace|Odaberite šta želite zamijeniti|Değiştirmek istediğinizi seçin|Wähle, was ersetzt werden soll
 Search recipes|Pretraži recepte|Tarifleri ara|Rezepte suchen
