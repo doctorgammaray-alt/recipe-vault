@@ -112,3 +112,80 @@ body[data-ui-theme] :focus-visible{outline:3px solid var(--gold);outline-offset:
 @media(max-width:999px){body[data-ui-theme]{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.vp-nav{position:fixed;inset:auto 0 0;z-index:10;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));gap:0;border-top:1px solid var(--rv-border)}.vp-nav button{flex:1;flex-direction:column;gap:3px;padding:6px 2px;font-size:11px}.vp-nav .ui-collapse{display:none}.ui-floating-timer{bottom:calc(85px + env(safe-area-inset-bottom))}body[data-ui-theme] header{padding:12px;flex-wrap:wrap}.ui-hero{min-height:210px}#vp-main{padding:18px 14px 35px}}
 @media(max-width:600px){body[data-ui-theme] dialog:not(.mb-window):not(.vr-window){max-width:100vw;width:100%;max-height:94dvh;margin:auto auto 0;border-radius:20px 20px 0 0;padding:16px}body[data-ui-theme] .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}body[data-ui-theme] .toolbar #search{grid-column:1/-1}body[data-ui-theme] .toolbar select{min-width:0;width:100%}.ui-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ui-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ui-stat-grid .vp-card{padding:10px}.ui-hero>div{padding:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Recipe Vault tablet compatibility: keep navigation and content offsets atomic.
+   The legacy six-button navigation is supported if Safari has cached old JS.
+   Mouse-operated desktops retain the existing sidebar dimensions. */
+@media (min-width:1000px) {
+  body { padding-left:224px; }
+  body[data-ui-compact=true] { padding-left:76px; }
+  #vp-nav { position:fixed; top:0; right:auto; bottom:0; left:0; width:224px; }
+  body[data-ui-compact=true] #vp-nav { width:76px; }
+  /* Also reserve the rail for an older JS bundle without data-ui-theme. */
+  body > header { min-width:0; max-width:100%; flex-wrap:wrap; }
+}
+@media (max-width:999px), (hover:none) and (pointer:coarse), (max-width:1440px) and (any-pointer:coarse) {
+  /* No dependency on theme attributes, orientation events or UA sniffing. */
+  body, body[data-ui-theme], body[data-ui-compact=true] {
+    padding-left:0; padding-right:0; padding-bottom:92px;
+    padding-bottom:calc(92px + env(safe-area-inset-bottom, 0px));
+    -webkit-text-size-adjust:100%; text-size-adjust:100%;
+  }
+  #vp-nav, body[data-ui-compact=true] #vp-nav {
+    position:fixed; top:auto; right:0; bottom:0; left:0; width:auto;
+    box-sizing:border-box; flex-direction:row; align-items:stretch;
+    justify-content:space-around; gap:2px; overflow-x:auto; overflow-y:hidden;
+    padding:8px 4px;
+    padding:8px max(4px, env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(4px, env(safe-area-inset-left,0px));
+    z-index:10; border-top:1px solid var(--rv-border); border-right:0;
+    -webkit-overflow-scrolling:touch;
+  }
+  #vp-nav button, body[data-ui-compact=true] #vp-nav button {
+    flex:1 1 0; min-width:0; min-height:48px; max-width:100%; padding:6px 2px;
+    justify-content:center; align-items:center; flex-direction:column; gap:3px;
+    font-size:clamp(10px,1.5vw,13px); white-space:normal; overflow-wrap:anywhere;
+    text-align:center; line-height:1.25;
+  }
+  #vp-nav button span, body[data-ui-compact=true] #vp-nav button span { display:inline; }
+  #vp-nav .ui-collapse { display:none; }
+  body > header, body[data-ui-theme] > header {
+    width:100%; max-width:100%; min-width:0; padding:12px;
+    flex-wrap:wrap; gap:8px; align-items:center; box-sizing:border-box;
+  }
+  body > header > strong { flex:1 1 100%; margin-right:0; }
+  body > header > button { min-width:0; max-width:100%; min-height:44px; white-space:normal; overflow-wrap:anywhere; }
+  .vp-global-launch { flex:1 1 160px; min-width:0; max-width:100%; }
+  .vp-global-launch kbd { display:none; }
+  #vp-main, main, #tastebar, #nav { width:100%; min-width:0; max-width:100%; }
+  #vp-main, main { padding-left:clamp(12px,2vw,24px); padding-right:clamp(12px,2vw,24px); }
+  #vp-main, .vp-page, .vp-card, .vp-split > *, .vp-row > *, .vp-form, .vp-form > label,
+  .vp-hd > *, .vp-fields > *, .ui-context, .vp-controls > * { min-width:0; max-width:100%; }
+  .vp-tabs, .sk-toolnav, .vp-controls, .vp-flex, .ui-context { flex-wrap:wrap; }
+  .vp-tabs button, .sk-toolnav button, .vp-controls button, .vp-flex button {
+    min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere;
+  }
+  .sk-toolnav { overflow:visible; }
+  .vp-calendar { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+  .vp-calendar .vp-day, .vp-calendar .vp-event { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+  .vp-calendar .vp-event button { min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+  .vp-calendar + * { min-width:0; }
+  .toolbar > *, .vp-form input, .vp-form textarea, .vp-form select { min-width:0; max-width:100%; }
+  .toolbar select { flex:1 1 150px; }
+  .ui-floating-timer { bottom:100px; bottom:calc(100px + env(safe-area-inset-bottom,0px)); right:12px; max-width:calc(100% - 24px); }
+  /* 100vh fallback for older Safari; dynamic viewport where supported. */
+  dialog[open] { max-width:calc(100% - 16px); max-height:calc(100vh - 20px); max-height:calc(100dvh - 20px); }
+  #vp-dialog, #detail, #basket, #editor, #login { overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+  .vp-card-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); }
+  .vp-page table { max-width:100%; overflow-wrap:anywhere; }
+}
+@media (min-width:1100px) and (max-width:1440px) and (any-pointer:coarse),
+       (min-width:1100px) and (hover:none) and (pointer:coarse) {
+  .vp-calendar { grid-template-columns:repeat(7,minmax(0,1fr)); }
+}
+@media (max-width:650px) {
+  .vp-calendar { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .vp-split, .vp-form .vp-fields, .vp-compare { grid-template-columns:minmax(0,1fr); }
+  body > header > button { flex:1 1 auto; font-size:13px; }
+  #vp-nav button { min-height:48px; }
+  dialog[open]:not(.mb-window):not(.vr-window) { width:100%; max-width:100%; max-height:94vh; max-height:94dvh; }
+}
