@@ -1,7 +1,17 @@
 /* Display-only localization; original recipe IDs, data, unit values and private workspace are unchanged. */
 (()=>{
 'use strict';
-const rows=`Recipe development|Razvoj recepata|Tarif geliştirme|Rezeptentwicklung
+const rows=`Pancakes|Palačinke|Pankekler|Pfannkuchen
+Waffles|Vafli|Waffle|Waffeln
+Dessert sauces|Desertni umaci|Tatlı sosları|Dessertsaucen
+Dessert spreads & fillings|Slatki namazi i nadjevi|Tatlı kremalar ve dolgular|Süße Aufstriche und Füllungen
+Dessert components|Sastavni dijelovi deserata|Tatlı bileşenleri|Dessertkomponenten
+Recipe specifications|Specifikacije recepta|Tarif özellikleri|Rezeptdetails
+Vanilla type|Vrsta vanilije|Vanilya türü|Vanilleart
+Portion guide|Vodič za porcije|Porsiyon bilgisi|Portionsangabe
+Pairs well with|Dobro se slaže sa|Birlikte iyi gider|Passt gut zu
+Optional compatible recipes; not included in the nutritional estimate unless ingredients are listed above.|Dodatni recepti; nisu uključeni u procjenu nutritivnih vrijednosti osim ako su sastojci navedeni iznad.|İsteğe bağlı tarifler; malzemeleri yukarıda belirtilmedikçe besin tahminine dahil değildir.|Optionale passende Rezepte; nicht in der Nährwertschätzung enthalten, sofern die Zutaten nicht oben aufgeführt sind.
+Recipe development|Razvoj recepata|Tarif geliştirme|Rezeptentwicklung
 Shopping directory|Direktorij kupovine|Alışveriş rehberi|Einkaufsverzeichnis
 Personal tools|Lični alati|Kişisel araçlar|Persönliche Werkzeuge
 Recipe Vault tools|Recipe Vault alati|Recipe Vault araçları|Recipe Vault Werkzeuge
