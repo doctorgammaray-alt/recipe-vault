@@ -1,7 +1,163 @@
 /* Display-only localization; original recipe IDs, data, unit values and private workspace are unchanged. */
 (()=>{
 'use strict';
-const rows=`Refrigerate perishable food within 2 hours (1 hour above 32°C). Use shallow containers and keep the fridge at 4°C or colder.|Kvarljivu hranu stavite u frižider u roku od 2 sata (1 sat iznad 32°C). Koristite plitke posude i temperaturu do 4°C.|Bozulabilir yiyecekleri 2 saat içinde (32°C üzerinde 1 saat) soğutun. Sığ kap kullanın ve buzdolabını 4°C veya altında tutun.|Verderbliche Lebensmittel innerhalb von 2 Stunden (über 32°C innerhalb 1 Stunde) kühlen. Flache Behälter und höchstens 4°C Kühlschranktemperatur verwenden.
+const rows=`Recipe development|Razvoj recepata|Tarif geliştirme|Rezeptentwicklung
+Shopping directory|Direktorij kupovine|Alışveriş rehberi|Einkaufsverzeichnis
+Personal tools|Lični alati|Kişisel araçlar|Persönliche Werkzeuge
+Recipe Vault tools|Recipe Vault alati|Recipe Vault araçları|Recipe Vault Werkzeuge
+Smart Recipe Builder|Pametni kreator recepata|Akıllı tarif oluşturucu|Smarter Rezepteditor
+Ingredient Intelligence|Inteligencija sastojaka|Malzeme bilgisi|Zutatenwissen
+Recipe Formula Calculator|Kalkulator formule recepta|Tarif formülü hesaplayıcısı|Rezeptformel-Rechner
+Smart Measurement Converter|Pametni pretvarač mjera|Akıllı ölçü dönüştürücü|Smarter Maßeinheitenrechner
+Recipe Scaling Pro|Napredno skaliranje recepta|Gelişmiş tarif ölçekleme|Rezeptskalierung Pro
+Interactive Kitchen Assistant|Interaktivni kuhinjski asistent|Etkileşimli mutfak asistanı|Interaktiver Küchenassistent
+Kitchen Assistant|Kuhinjski asistent|Mutfak asistanı|Küchenassistent
+Recipe Testing Lab|Laboratorij za testiranje recepata|Tarif test laboratuvarı|Rezept-Testlabor
+Cooking Session Recovery|Obnova kuhanja|Pişirme oturumunu kurtar|Kochsitzung wiederherstellen
+Personal Data Backup Centre|Centar za sigurnosne kopije|Kişisel veri yedekleme merkezi|Zentrale für persönliche Backups
+Retailer Directory|Direktorij trgovaca|Satıcı rehberi|Händlerverzeichnis
+Shopping Wishlist|Lista želja za kupovinu|Alışveriş istek listesi|Einkaufswunschliste
+Interactive Recipe Notebook|Interaktivna bilježnica za recepte|Etkileşimli tarif defteri|Interaktives Rezeptnotizbuch
+Recipe Notebook|Bilježnica recepata|Tarif defteri|Rezeptnotizbuch
+Smart Recipe Collections|Pametne kolekcije recepata|Akıllı tarif koleksiyonları|Smarte Rezeptsammlungen
+Kitchen Equipment Vault|Katalog kuhinjske opreme|Mutfak ekipmanı kataloğu|Küchengerätekatalog
+Understand culinary function, handling and approximate bulk weight.|Saznajte kulinarsku funkciju, rukovanje i približnu zapreminsku masu.|Mutfaktaki işlevi, kullanımı ve yaklaşık hacim ağırlığını öğrenin.|Kulinarische Funktion, Handhabung und ungefähres Volumengewicht verstehen.
+Search ingredients|Pretraži sastojke|Malzemeleri ara|Zutaten suchen
+Ingredient weight reference ↗|Referenca težine sastojaka ↗|Malzeme ağırlığı kaynağı ↗|Zutatengewichtsreferenz ↗
+Convert measurement|Pretvori mjeru|Ölçüyü dönüştür|Maßeinheit umrechnen
+Find substitutions|Pronađi zamjene|Alternatifleri bul|Alternativen finden
+Convert mass and volume using explicit units and ingredient-specific weight estimates.|Pretvorite masu i zapreminu pomoću jedinica i procjena težine pojedinačnog sastojka.|Kütle ve hacmi açık birimler ve malzemeye özgü ağırlık tahminleriyle dönüştürün.|Masse und Volumen mit expliziten Einheiten und zutatenspezifischen Gewichtsschätzungen umrechnen.
+From unit|Iz jedinice|Kaynak birim|Ausgangseinheit
+To unit|U jedinicu|Hedef birim|Zieleinheit
+Custom measured density|Vlastita izmjerena gustoća|Ölçülen özel yoğunluk|Selbst gemessene Dichte
+Custom density (g/ml)|Vlastita gustoća (g/ml)|Özel yoğunluk (g/ml)|Eigene Dichte (g/ml)
+Convert|Pretvori|Dönüştür|Umrechnen
+Kitchen measurement reference ↗|Referenca kuhinjskih mjera ↗|Mutfak ölçü kaynağı ↗|Küchenmaß-Referenz ↗
+Create a recipe privately with editable ingredient rows and preparation steps.|Privatno napravite recept s uređivim redovima sastojaka i koracima pripreme.|Düzenlenebilir malzeme satırları ve hazırlık adımlarıyla özel tarif oluşturun.|Privates Rezept mit bearbeitbaren Zutatenzeilen und Zubereitungsschritten erstellen.
+Recipe name|Naziv recepta|Tarif adı|Rezeptname
+Yield / portions|Količina / porcije|Miktar / porsiyonlar|Menge / Portionen
+Taste|Ukus|Tat|Geschmack
+Ingredient editor|Uređivač sastojaka|Malzeme düzenleyici|Zutateneditor
+Remove row|Ukloni red|Satırı kaldır|Zeile entfernen
+Add ingredient row|Dodaj red sastojka|Malzeme satırı ekle|Zutatenzeile hinzufügen
+Save draft|Sačuvaj nacrt|Taslağı kaydet|Entwurf speichern
+Clear draft|Obriši nacrt|Taslağı temizle|Entwurf löschen
+Save private recipe|Sačuvaj privatni recept|Özel tarifi kaydet|Privates Rezept speichern
+Recently created private recipes|Nedavno kreirani privatni recepti|Son oluşturulan özel tarifler|Kürzlich erstellte private Rezepte
+Compare each ingredient to a reference weight and see the measured batch composition.|Uporedite svaki sastojak s referentnom masom i pregledajte sastav smjese.|Her malzemeyi referans ağırlıkla karşılaştırıp karışım bileşimini görün.|Jede Zutat mit einem Referenzgewicht vergleichen und die Zusammensetzung sehen.
+Load recipe formula|Učitaj formulu recepta|Tarif formülünü yükle|Rezeptformel laden
+Reference ingredient|Referentni sastojak|Referans malzeme|Referenzzutat
+Choose reference…|Odaberi referencu…|Referans seç…|Referenz wählen…
+Calculate formula|Izračunaj formulu|Formülü hesapla|Formel berechnen
+Refresh ingredient list|Osvježi listu sastojaka|Malzeme listesini yenile|Zutatenliste aktualisieren
+Reference ratio|Referentni omjer|Referans oranı|Referenzverhältnis
+Known weight share|Udio poznate mase|Bilinen ağırlık payı|Anteil am bekannten Gewicht
+Scale recipe|Skaliraj recept|Tarifi ölçekle|Rezept skalieren
+Scale portions or pan area, with optional rounding for large gram/ml amounts.|Skalirajte porcije ili površinu kalupa uz zaokruživanje većih g/ml količina.|Porsiyonları veya kalıp alanını, büyük g/ml miktarlarını yuvarlayarak ölçekleyin.|Portionen oder Formfläche skalieren, größere g/ml-Mengen optional runden.
+Scaling method|Način skaliranja|Ölçekleme yöntemi|Skalierungsmethode
+Target yield|Željeni prinos|Hedef miktar|Zielmenge
+Pan area (same batter depth)|Površina kalupa (ista dubina tijesta)|Kalıp alanı (aynı hamur derinliği)|Formfläche (gleiche Teighöhe)
+Pan dimensions (cm; used for pan mode)|Dimenzije kalupa (cm; za način kalupa)|Kalıp boyutları (cm)|Formmaße (cm; für Formmodus)
+Original shape|Originalni oblik|Orijinal şekil|Ursprüngliche Form
+Original width / diameter|Originalna širina / prečnik|Orijinal genişlik / çap|Ursprüngliche Breite / Durchmesser
+Original length|Originalna dužina|Orijinal uzunluk|Ursprüngliche Länge
+New shape|Novi oblik|Yeni şekil|Neue Form
+New width / diameter|Nova širina / prečnik|Yeni genişlik / çap|Neue Breite / Durchmesser
+New length|Nova dužina|Yeni uzunluk|Neue Länge
+Rounding step (g/ml, larger amounts only)|Korak zaokruživanja (g/ml, samo veće količine)|Yuvarlama adımı (g/ml, yalnız büyük miktarlar)|Rundungsschritt (g/ml, nur größere Mengen)
+No rounding|Bez zaokruživanja|Yuvarlama yok|Keine Rundung
+Calculate scaled recipe|Izračunaj skalirani recept|Ölçeklenmiş tarifi hesapla|Skaliertes Rezept berechnen
+Use scaled batch in Studio|Koristi skaliranu smjesu u studiju|Ölçeklenmiş miktarı stüdyoda kullan|Skalierte Menge im Studio verwenden
+Start scaled cooking session|Pokreni skalirano kuhanje|Ölçeklenmiş pişirmeyi başlat|Skalierte Kochsitzung starten
+All recipe-specific tools in one place. Your selected recipe follows you.|Svi alati za recept na jednom mjestu. Odabrani recept vas prati.|Tarife özel tüm araçlar bir yerde. Seçili tarif sizinle taşınır.|Alle rezeptbezogenen Werkzeuge an einem Ort. Das gewählte Rezept bleibt ausgewählt.
+Resume cooking|Nastavi kuhanje|Pişirmeye devam et|Kochen fortsetzen
+Save and close|Sačuvaj i zatvori|Kaydet ve kapat|Speichern und schließen
+Discard session|Odbaci sesiju|Oturumu sil|Sitzung verwerfen
+Resume session|Nastavi sesiju|Oturuma devam et|Sitzung fortsetzen
+Resume your last unfinished recipe, step, batch scale and timer.|Nastavite posljednji nezavršeni recept, korak, količinu i tajmer.|Son tamamlanmamış tarif, adım, ölçek ve zamanlayıcıya devam edin.|Letztes unvollendetes Rezept, Schritt, Menge und Timer fortsetzen.
+No unfinished cooking session saved. Start a recipe to create one.|Nema sačuvane nedovršene sesije. Pokrenite recept.|Kaydedilmiş tamamlanmamış oturum yok. Tarif başlatın.|Keine unvollendete Kochsitzung gespeichert. Rezept starten.
+The timer cannot monitor an appliance or guarantee safe food while the app is closed. Never leave active cooking unattended.|Tajmer ne može nadgledati uređaj ili garantovati sigurnost hrane dok je aplikacija zatvorena. Ne ostavljajte kuhanje bez nadzora.|Uygulama kapalıyken zamanlayıcı cihazı izleyemez veya gıda güvenliğini garanti edemez. Pişirmeyi gözetimsiz bırakmayın.|Der Timer überwacht kein Gerät und garantiert keine Lebensmittelsicherheit bei geschlossener App. Aktives Kochen nie unbeaufsichtigt lassen.
+Record actual test batches, compare changes and develop private variants.|Zabilježite stvarne testove, uporedite promjene i razvijajte privatne varijante.|Gerçek testleri kaydedin, değişiklikleri karşılaştırın ve özel varyantlar geliştirin.|Echte Testchargen erfassen, Änderungen vergleichen und private Varianten entwickeln.
+Experiment name|Naziv eksperimenta|Deney adı|Experimentname
+Test date|Datum testa|Test tarihi|Testdatum
+Batch scale / yield note|Napomena o količini / prinosu|Miktar / verim notu|Chargen-/Mengennotiz
+Ingredient / method changes|Promjene sastojaka / metode|Malzeme / yöntem değişiklikleri|Zutaten-/Methodenänderungen
+Equipment and temperature|Oprema i temperatura|Ekipman ve sıcaklık|Gerät und Temperatur
+Actual duration|Stvarno trajanje|Gerçek süre|Tatsächliche Dauer
+Observed result|Uočeni rezultat|Gözlenen sonuç|Beobachtetes Ergebnis
+Next experiment|Sljedeći eksperiment|Sonraki deney|Nächstes Experiment
+Record experiment|Zabilježi eksperiment|Deneyi kaydet|Experiment erfassen
+Experiments|Eksperimenti|Deneyler|Experimente
+View experiment|Prikaži eksperiment|Deneyi görüntüle|Experiment ansehen
+Experiment A|Eksperiment A|Deney A|Experiment A
+Experiment B|Eksperiment B|Deney B|Experiment B
+Compare experiments|Uporedi eksperimente|Deneyleri karşılaştır|Experimente vergleichen
+Attach private notes to an individual ingredient, preparation step or entire recipe.|Dodajte privatne bilješke sastojku, koraku pripreme ili cijelom receptu.|Malzemeye, hazırlık adımına veya tüm tarife özel not ekleyin.|Private Notizen zu einer Zutat, einem Schritt oder dem gesamten Rezept hinzufügen.
+Note target|Cilj bilješke|Not hedefi|Notizziel
+Whole recipe|Cijeli recept|Tüm tarif|Ganzes Rezept
+Personal note|Lična bilješka|Kişisel not|Persönliche Notiz
+Save note|Sačuvaj bilješku|Notu kaydet|Notiz speichern
+Edit note|Uredi bilješku|Notu düzenle|Notiz bearbeiten
+Saved recipe notes|Sačuvane bilješke recepata|Kayıtlı tarif notları|Gespeicherte Rezeptnotizen
+Save dynamic rules; new and revised recipes automatically enter matching collections.|Sačuvajte dinamička pravila; novi i revidirani recepti automatski ulaze u odgovarajuće kolekcije.|Dinamik kuralları kaydedin; yeni ve güncellenen tarifler eşleşen koleksiyonlara otomatik eklenir.|Dynamische Regeln speichern; neue und überarbeitete Rezepte gelangen automatisch in passende Sammlungen.
+Search terms|Pojmovi za pretragu|Arama terimleri|Suchbegriffe
+Include ingredients (comma separated)|Uključi sastojke (odvojene zarezom)|Dahil edilen malzemeler (virgülle ayrılmış)|Zutaten einschließen (kommagetrennt)
+Exclude ingredients (comma separated)|Isključi sastojke (odvojene zarezom)|Hariç tutulan malzemeler (virgülle ayrılmış)|Zutaten ausschließen (kommagetrennt)
+Favorites only|Samo omiljeni|Yalnız favoriler|Nur Favoriten
+Private recipes only|Samo privatni recepti|Yalnız özel tarifler|Nur private Rezepte
+Save smart collection|Sačuvaj pametnu kolekciju|Akıllı koleksiyonu kaydet|Smarte Sammlung speichern
+Smart collections|Pametne kolekcije|Akıllı koleksiyonlar|Smarte Sammlungen
+Open collection|Otvori kolekciju|Koleksiyonu aç|Sammlung öffnen
+Edit rules|Uredi pravila|Kuralları düzenle|Regeln bearbeiten
+Browse retailers already linked to source-backed grocery, supplement and equipment observations.|Pregledajte trgovce povezane s dokumentovanim cijenama namirnica, suplemenata i opreme.|Kaynaklı market, takviye ve ekipman kayıtlarına bağlı satıcıları inceleyin.|Händler mit belegten Lebensmittel-, Supplement- und Gerätebeobachtungen durchsuchen.
+All markets|Sva tržišta|Tüm pazarlar|Alle Märkte
+Product type|Vrsta proizvoda|Ürün türü|Produkttyp
+All types|Sve vrste|Tüm türler|Alle Typen
+Retailer site ↗|Stranica trgovca ↗|Satıcı sitesi ↗|Händlerseite ↗
+Search retailer or product|Pretraži trgovca ili proizvod|Satıcı veya ürün ara|Händler oder Produkt suchen
+Observed products and delivery notes|Zabilježeni proizvodi i napomene o dostavi|Gözlenen ürünler ve teslimat notları|Erfasste Produkte und Lieferhinweise
+Save to wishlist|Sačuvaj na listu želja|İstek listesine kaydet|Auf Wunschliste speichern
+Save public listings or your own desired purchases, quantities and target prices.|Sačuvajte javne ponude ili vlastite željene kupovine, količine i ciljne cijene.|Herkese açık ilanları veya kendi istediğiniz ürün, miktar ve hedef fiyatları kaydedin.|Öffentliche Angebote oder eigene Kaufwünsche, Mengen und Zielpreise speichern.
+Public listing|Javna ponuda|Herkese açık ilan|Öffentliches Angebot
+Save listing|Sačuvaj ponudu|İlanı kaydet|Angebot speichern
+Quantity (packages / items)|Količina (pakovanja / komada)|Miktar (paket / adet)|Menge (Packungen / Stück)
+Target price per package / item (optional)|Ciljna cijena po pakovanju / komadu (opcionalno)|Paket / ürün başına hedef fiyat (isteğe bağlı)|Zielpreis pro Packung / Stück (optional)
+Recorded price per package / item (optional)|Zabilježena cijena po pakovanju / komadu (opcionalno)|Paket / ürün başına kayıtlı fiyat (isteğe bağlı)|Erfasster Preis pro Packung / Stück (optional)
+Save wishlist item|Sačuvaj stavku liste želja|İstek listesi ürününü kaydet|Wunschlisteneintrag speichern
+Filter wishlist|Filtriraj listu želja|İstek listesini filtrele|Wunschliste filtern
+Mark purchased|Označi kupljeno|Satın alındı olarak işaretle|Als gekauft markieren
+Mark wanted|Označi željeno|İstenen olarak işaretle|Als gewünscht markieren
+Wanted|Željeno|İstenen|Gewünscht
+Purchased|Kupljeno|Satın alındı|Gekauft
+Search equipment|Pretraži opremu|Ekipman ara|Geräte suchen
+Search sourced kitchen equipment listings by market and category.|Pretražite dokumentovane ponude kuhinjske opreme po tržištu i kategoriji.|Kaynaklı mutfak ekipmanı ilanlarını pazar ve kategoriye göre arayın.|Belegte Küchengeräteangebote nach Markt und Kategorie suchen.
+Price unconfirmed|Cijena nepotvrđena|Fiyat doğrulanmadı|Preis unbestätigt
+Scales|Vage|Tartılar|Waagen
+Measuring|Mjerenje|Ölçüm|Messen
+Mixing bowls|Posude za miješanje|Karıştırma kapları|Rührschüsseln
+Bakeware|Kalupi za pečenje|Pişirme kalıpları|Backformen
+Stand mixers|Stojeći mikseri|Stand mikserleri|Küchenmaschinen
+Hand mixers|Ručni mikseri|El mikserleri|Handmixer
+Blenders|Blenderi|Blenderler|Mixer
+Storage|Čuvanje|Saklama|Aufbewahrung
+Thermometers|Termometri|Termometreler|Thermometer
+Utensils|Pribor|Mutfak gereçleri|Utensilien
+Knives|Noževi|Bıçaklar|Messer
+Open backup centre|Otvori centar kopija|Yedekleme merkezini aç|Backup-Zentrale öffnen
+Export your private workspace; inspect a backup before explicitly replacing local data.|Izvezite privatni radni prostor; pregledajte kopiju prije zamjene lokalnih podataka.|Özel çalışma alanınızı dışa aktarın; yerel verileri değiştirmeden önce yedeği inceleyin.|Privaten Arbeitsbereich exportieren; Backup vor dem Ersetzen lokaler Daten prüfen.
+Current private workspace|Trenutni privatni radni prostor|Mevcut özel çalışma alanı|Aktueller privater Arbeitsbereich
+Recipe notes|Bilješke recepata|Tarif notları|Rezeptnotizen
+Wishlist items|Stavke liste želja|İstek listesi ürünleri|Wunschlisteneinträge
+Saved sessions|Sačuvane sesije|Kayıtlı oturumlar|Gespeicherte Sitzungen
+Cloud synchronization settings|Postavke sinhronizacije u oblaku|Bulut senkronizasyon ayarları|Cloud-Synchronisierungseinstellungen
+Inspect a backup|Pregledaj sigurnosnu kopiju|Yedeği incele|Backup prüfen
+Choose backup JSON file|Odaberi JSON kopiju|JSON yedek dosyası seç|JSON-Backupdatei wählen
+Paste backup JSON|Zalijepi JSON kopiju|JSON yedeğini yapıştır|Backup-JSON einfügen
+Inspect backup|Pregledaj kopiju|Yedeği incele|Backup prüfen
+Download current backup first|Prvo preuzmi trenutnu kopiju|Önce mevcut yedeği indir|Zuerst aktuelles Backup herunterladen
+Restore inspected backup|Vrati pregledanu kopiju|İncelenen yedeği geri yükle|Geprüftes Backup wiederherstellen
+Inspection does not change anything. Restore replaces local private workspace after confirmation. Cloud upload remains explicit.|Pregled ne mijenja podatke. Obnova zamjenjuje lokalni radni prostor nakon potvrde. Učitavanje u oblak je zasebno.|İnceleme verileri değiştirmez. Geri yükleme onaydan sonra yerel alanı değiştirir. Buluta yükleme ayrıdır.|Prüfung ändert nichts. Wiederherstellung ersetzt nach Bestätigung den lokalen Arbeitsbereich. Cloud-Upload bleibt separat.
+Refrigerate perishable food within 2 hours (1 hour above 32°C). Use shallow containers and keep the fridge at 4°C or colder.|Kvarljivu hranu stavite u frižider u roku od 2 sata (1 sat iznad 32°C). Koristite plitke posude i temperaturu do 4°C.|Bozulabilir yiyecekleri 2 saat içinde (32°C üzerinde 1 saat) soğutun. Sığ kap kullanın ve buzdolabını 4°C veya altında tutun.|Verderbliche Lebensmittel innerhalb von 2 Stunden (über 32°C innerhalb 1 Stunde) kühlen. Flache Behälter und höchstens 4°C Kühlschranktemperatur verwenden.
 Use refrigerated leftovers within 3–4 days or freeze at −18°C or colder; use frozen leftovers within 3–4 months for best quality.|Ostatke u frižideru potrošite za 3–4 dana ili zamrznite na −18°C ili niže; zamrznute ostatke potrošite za 3–4 mjeseca radi kvaliteta.|Soğutulmuş artan yemekleri 3–4 gün içinde tüketin veya −18°C ve altında dondurun; kalite için 3–4 ay içinde kullanın.|Gekühlte Reste binnen 3–4 Tagen verwenden oder bei −18°C oder kälter einfrieren; für beste Qualität binnen 3–4 Monaten verwenden.
 Reheat leftovers to 74°C measured with a food thermometer. Follow label and local guidance if stricter.|Zagrijte ostatke do 74°C izmjerenih termometrom za hranu. Poštujte strožije upute na deklaraciji ili lokalne smjernice.|Artan yemekleri gıda termometresiyle ölçülen 74°C'ye ısıtın. Daha sıkıysa etiket ve yerel kuralları uygulayın.|Reste auf mit Lebensmittelthermometer gemessene 74°C erhitzen. Strengere Etikett- oder lokale Vorgaben beachten.
 Do not taste food to check whether it is safe. Do not assume a dessert is shelf-stable.|Ne kušajte hranu da provjerite sigurnost. Ne pretpostavljajte da desert može stajati izvan frižidera.|Güvenli olup olmadığını anlamak için tadına bakmayın. Tatlının oda sıcaklığında dayanıklı olduğunu varsaymayın.|Lebensmittel nicht probieren, um Sicherheit zu prüfen. Desserts nicht ohne Weiteres als ungekühlt haltbar ansehen.
