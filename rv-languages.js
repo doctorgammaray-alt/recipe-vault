@@ -1,7 +1,166 @@
 /* Display-only localization; original recipe IDs, data, unit values and private workspace are unchanged. */
 (()=>{
 'use strict';
-const rows=`Bulk quantities up to 5 kg|Veće količine do 5 kg|5 kg'a kadar toplu miktarlar|Großmengen bis 5 kg
+const rows=`Refrigerate perishable food within 2 hours (1 hour above 32°C). Use shallow containers and keep the fridge at 4°C or colder.|Kvarljivu hranu stavite u frižider u roku od 2 sata (1 sat iznad 32°C). Koristite plitke posude i temperaturu do 4°C.|Bozulabilir yiyecekleri 2 saat içinde (32°C üzerinde 1 saat) soğutun. Sığ kap kullanın ve buzdolabını 4°C veya altında tutun.|Verderbliche Lebensmittel innerhalb von 2 Stunden (über 32°C innerhalb 1 Stunde) kühlen. Flache Behälter und höchstens 4°C Kühlschranktemperatur verwenden.
+Use refrigerated leftovers within 3–4 days or freeze at −18°C or colder; use frozen leftovers within 3–4 months for best quality.|Ostatke u frižideru potrošite za 3–4 dana ili zamrznite na −18°C ili niže; zamrznute ostatke potrošite za 3–4 mjeseca radi kvaliteta.|Soğutulmuş artan yemekleri 3–4 gün içinde tüketin veya −18°C ve altında dondurun; kalite için 3–4 ay içinde kullanın.|Gekühlte Reste binnen 3–4 Tagen verwenden oder bei −18°C oder kälter einfrieren; für beste Qualität binnen 3–4 Monaten verwenden.
+Reheat leftovers to 74°C measured with a food thermometer. Follow label and local guidance if stricter.|Zagrijte ostatke do 74°C izmjerenih termometrom za hranu. Poštujte strožije upute na deklaraciji ili lokalne smjernice.|Artan yemekleri gıda termometresiyle ölçülen 74°C'ye ısıtın. Daha sıkıysa etiket ve yerel kuralları uygulayın.|Reste auf mit Lebensmittelthermometer gemessene 74°C erhitzen. Strengere Etikett- oder lokale Vorgaben beachten.
+Do not taste food to check whether it is safe. Do not assume a dessert is shelf-stable.|Ne kušajte hranu da provjerite sigurnost. Ne pretpostavljajte da desert može stajati izvan frižidera.|Güvenli olup olmadığını anlamak için tadına bakmayın. Tatlının oda sıcaklığında dayanıklı olduğunu varsaymayın.|Lebensmittel nicht probieren, um Sicherheit zu prüfen. Desserts nicht ohne Weiteres als ungekühlt haltbar ansehen.
+Cool rice quickly, ideally within 1 hour; refrigerate promptly at 4°C or colder.|Rižu brzo ohladite, idealno unutar jednog sata; odmah stavite u frižider na 4°C ili niže.|Pirinci hızla, tercihen 1 saat içinde soğutun; hemen 4°C veya altında buzdolabına koyun.|Reis schnell, möglichst binnen einer Stunde abkühlen; umgehend bei höchstens 4°C kühlen.
+Use refrigerated rice within 24 hours; reheat only once until steaming throughout.|Rižu iz frižidera potrošite unutar 24 sata; podgrijte samo jednom dok nije vruća cijelim dijelom.|Soğutulmuş pirinci 24 saat içinde tüketin; yalnız bir kez her yanı buhar çıkacak kadar ısıtın.|Gekühlten Reis innerhalb 24 Stunden verbrauchen; nur einmal vollständig dampfend heiß aufwärmen.
+Discard rice left unrefrigerated too long.|Bacite rižu ostavljenu predugo izvan frižidera.|Çok uzun süre buzdolabı dışında kalan pirinci atın.|Zu lange ungekühlt gelagerten Reis entsorgen.
+USDA leftovers ↗|USDA ostaci ↗|USDA artan yemekler ↗|USDA Speisereste ↗
+USDA storage ↗|USDA čuvanje ↗|USDA saklama ↗|USDA Aufbewahrung ↗
+UK FSA rice ↗|UK FSA riža ↗|UK FSA pirinç ↗|UK FSA Reis ↗
+General baking heuristics, not a tested reformulation. Use the original method and doneness checks.|Opće smjernice pečenja, ne testiran recept. Koristite originalne metode i provjere pečenosti.|Genel pişirme ipuçları, denenmiş formül değil. Özgün yöntem ve pişmişlik kontrollerini kullanın.|Allgemeine Backhinweise, keine getestete Neuformulierung. Originalmethode und Garprüfung verwenden.
+Do not add raw ingredients to an already cooked batch. Assess doneness and safety; start over if uncertain.|Ne dodajite sirove sastojke već kuhanom jelu. Procijenite pečenost i sigurnost; ako niste sigurni, počnite ponovo.|Pişmiş karışıma çiğ malzeme eklemeyin. Pişmişliği ve güvenliği değerlendirin; emin değilseniz yeniden başlayın.|Keine rohen Zutaten zu einem bereits gegarten Ansatz hinzufügen. Garzustand und Sicherheit prüfen; bei Unsicherheit neu beginnen.
+A user checked status is self-reported, not independently confirmed. Verify the current certificate’s exact scope with the certifier.|Status provjere korisnika je samoprijavljen, ne nezavisno potvrđen. Provjerite tačan obuhvat certifikata kod certifikacijskog tijela.|Kullanıcı kontrolü öz beyandır; bağımsız doğrulanmamıştır. Geçerli sertifika kapsamını kuruluşla doğrulayın.|Nutzerprüfung ist selbst angegeben, nicht unabhängig bestätigt. Geltungsbereich des aktuellen Zertifikats bei der Zertifizierungsstelle prüfen.
+Preference filtering is not an allergen safety check. Ambiguous ingredient names may not match.|Filtriranje ukusa nije sigurnosna provjera alergena. Nejasni nazivi mogu izostati.|Tercih filtresi alerjen güvenliği kontrolü değildir. Belirsiz içerik adları eşleşmeyebilir.|Präferenzfilter sind keine Allergensicherheitsprüfung. Uneindeutige Zutaten können nicht erkannt werden.
+Not a dietary prescription or an allergy guarantee.|Nije prehrambeni plan niti garancija za alergije.|Beslenme reçetesi veya alerji garantisi değildir.|Keine Ernährungsvorschrift oder Allergiegarantie.
+Shipping not included. Check variant, availability and checkout.|Dostava nije uključena. Provjerite varijantu, dostupnost i cijenu kod naplate.|Kargo dahil değildir. Varyantı, stoğu ve ödeme ekranını kontrol edin.|Versand nicht enthalten. Variante, Verfügbarkeit und Kasse prüfen.
+Smart Kitchen|Pametna kuhinja|Akıllı mutfak|Smarte Küche
+Smart cooking|Pametno kuhanje|Akıllı pişirme|Smart kochen
+Grocery & buying|Namirnice i kupovina|Market ve alışveriş|Lebensmittel & Einkauf
+Kitchen hub|Kuhinjski centar|Mutfak merkezi|Küchenzentrale
+Recipe Texture Lab|Laboratorij teksture recepata|Tarif doku laboratuvarı|Rezept-Texturlabor
+Ingredient Accident Recovery|Ispravljanje grešaka sa sastojcima|Malzeme hatası düzeltme|Zutatenfehler beheben
+Public Grocery Vault|Javni katalog namirnica|Herkese açık market kataloğu|Öffentlicher Lebensmittelkatalog
+Recipe Discovery Feed|Otkrivanje recepata|Tarif keşfet|Rezept-Entdeckungsfeed
+Batch Cooking Coordinator|Planiranje kuhanja više jela|Toplu pişirme planlayıcısı|Kochablaufplaner
+Visual Cooking Guide|Vizuelni vodič za kuhanje|Görsel pişirme rehberi|Visueller Kochleitfaden
+Equipment-Specific Instructions|Upute prema opremi|Ekipmana özel talimatlar|Gerätespezifische Anleitungen
+Halal Verification Centre|Centar za halal provjeru|Helal doğrulama merkezi|Halal-Prüfzentrum
+Smart Bulk Calculator|Pametni kalkulator većih količina|Akıllı toplu alışveriş hesaplayıcısı|Smarter Großmengenrechner
+Product Quality Comparison|Poređenje kvaliteta proizvoda|Ürün kalitesi karşılaştırması|Produktqualitätsvergleich
+Shopping Basket Comparison|Poređenje korpi|Alışveriş sepeti karşılaştırması|Warenkorbvergleich
+Recipe Remix Tree|Stablo verzija recepata|Tarif sürüm ağacı|Rezept-Variantenbaum
+Personal Taste Profile|Lični profil ukusa|Kişisel damak tadı profili|Persönliches Geschmacksprofil
+Personal Recipe Analytics|Lična analiza recepata|Kişisel tarif analizi|Persönliche Rezeptstatistik
+Storage & Reheating Guide|Vodič za čuvanje i podgrijavanje|Saklama ve ısıtma rehberi|Aufbewahrungs- und Aufwärmleitfaden
+Leftover Generator|Recepti od ostataka|Artan yemek değerlendirici|Resteverwertung
+Kitchen Dashboard|Pregled kuhinje|Mutfak kontrol paneli|Küchenübersicht
+Choose a recipe and target texture. Make a controlled test rather than rewriting the recipe automatically.|Odaberite recept i željenu teksturu. Testirajte malu količinu umjesto automatske izmjene recepta.|Tarifi ve hedef dokuyu seçin. Tarifi otomatik değiştirmek yerine kontrollü deneme yapın.|Rezept und Zieltextur wählen. Einen kontrollierten Test durchführen, statt das Rezept automatisch zu ändern.
+Target texture|Željena tekstura|Hedef doku|Zieltextur
+Analyze texture|Analiziraj teksturu|Dokuyu analiz et|Textur analysieren
+fudgy|Sočna i gusta|Yoğun ve nemli|Saftig und dicht
+cakey|Kao kolač|Kek gibi|Kuchenartig
+chewy|Žvakasta|Çiğnenebilir|Zäh-weich
+crisp|Hrskava|Çıtır|Knusprig
+creamy|Kremasta|Kremsi|Cremig
+fluffy|Prozračna|Kabarık|Luftig
+Calculate quantity mistakes using the same units. Never try to repair spoiled food or an allergen mistake.|Izračunajte greške u količini koristeći iste jedinice. Ne popravljajte pokvarenu hranu ili greške s alergenima.|Miktar hatalarını aynı birimle hesaplayın. Bozulmuş gıdayı veya alerjen hatasını düzeltmeye çalışmayın.|Mengenfehler mit gleichen Einheiten berechnen. Verdorbene Lebensmittel oder Allergenfehler nicht korrigieren.
+Ingredient affected|Sastojak s greškom|Hatalı malzeme|Betroffene Zutat
+Planned quantity|Planirana količina|Planlanan miktar|Geplante Menge
+Actual quantity|Stvarna količina|Gerçek miktar|Tatsächliche Menge
+Same unit for both|Ista jedinica za obje količine|İkisi için aynı birim|Gleiche Einheit für beide
+Stage|Faza|Aşama|Phase
+Before combining|Prije miješanja|Birleştirmeden önce|Vor dem Vermischen
+Already mixed, not heated|Pomiješano, bez zagrijavanja|Karıştırılmış, ısıtılmamış|Vermischt, noch nicht erhitzt
+Already heated or baked|Već zagrijano ili pečeno|Isıtılmış veya pişirilmiş|Bereits erhitzt oder gebacken
+Calculate recovery|Izračunaj ispravku|Düzeltmeyi hesapla|Korrektur berechnen
+Follow the actual recipe instructions one at a time, with observable cues and its finished-dish image.|Pratite stvarne upute korak po korak, uz znakove i sliku gotovog jela.|Gerçek tarif adımlarını, gözlemlenebilir ipuçları ve bitmiş yemek görseliyle takip edin.|Die echten Rezeptschritte mit sichtbaren Hinweisen und einem Foto des fertigen Gerichts verfolgen.
+Start guide|Pokreni vodič|Rehberi başlat|Anleitung starten
+Previous step|Prethodni korak|Önceki adım|Vorheriger Schritt
+Next step|Sljedeći korak|Sonraki adım|Nächster Schritt
+Finish guide|Završi vodič|Rehberi bitir|Anleitung beenden
+Image is the finished recipe; step photographs are not available.|Slika prikazuje gotovo jelo; fotografije koraka nisu dostupne.|Görsel bitmiş yemeğe aittir; adım fotoğrafları yoktur.|Bild zeigt das fertige Gericht; Schrittbilder sind nicht verfügbar.
+Use your equipment profile and the original instructions. No automatic appliance conversion.|Koristite profil opreme i originalne upute. Nema automatske konverzije.|Ekipman profilinizi ve özgün talimatları kullanın. Otomatik cihaz dönüşümü yoktur.|Geräteprofil und Originalanleitung nutzen. Keine automatische Geräteumrechnung.
+Edit equipment profile|Uredi profil opreme|Ekipman profilini düzenle|Geräteprofil bearbeiten
+Show instructions|Prikaži upute|Talimatları göster|Anleitung anzeigen
+Oven|Pećnica|Fırın|Backofen
+Stand mixer|Stojeći mikser|Stand mikseri|Küchenmaschine
+Air fryer|Friteza na vrući zrak|Airfryer|Heißluftfritteuse
+Stovetop|Štednjak|Ocak|Herd
+Hand mixing|Ručno miješanje|Elle karıştırma|Von Hand mischen
+General conservative food-safety guidance; this is not a recipe-specific shelf-life test.|Opće konzervativne smjernice sigurnosti hrane; nije test trajnosti pojedinog recepta.|Genel ihtiyatlı gıda güvenliği rehberi; tarife özel raf ömrü testi değildir.|Allgemeine vorsichtige Lebensmittelsicherheitshinweise; kein rezeptbezogener Haltbarkeitstest.
+Food type|Vrsta hrane|Gıda türü|Lebensmittelart
+Perishable cooked food / dessert|Kvarljivo kuhano jelo / desert|Bozulabilir yemek / tatlı|Verderbliches Gericht / Dessert
+Cooked rice|Kuhana riža|Pişmiş pirinç|Gekochter Reis
+Other or uncertain|Drugo ili nepoznato|Diğer veya belirsiz|Sonstiges oder unklar
+Show storage guide|Prikaži vodič čuvanja|Saklama rehberini göster|Aufbewahrungshinweise anzeigen
+Find recipes that use your available ingredients. Matching is by name, not safe storage or quantities.|Pronađite recepte s dostupnim sastojcima. Podudaranje je po nazivu, ne sigurnosti ili količini.|Elinizdeki malzemeleri kullanan tarifleri bulun. Eşleştirme isme göredir, güvenli saklama veya miktara değil.|Rezepte mit verfügbaren Zutaten finden. Abgleich nach Name, nicht Sicherheit oder Menge.
+Available ingredients|Dostupni sastojci|Mevcut malzemeler|Verfügbare Zutaten
+Include unexpired pantry and inventory names|Uključi namirnice iz zaliha s važećim rokom|Süresi geçmemiş kiler ve envanter ürünlerini dahil et|Nicht abgelaufene Vorräte einbeziehen
+Find recipes|Pronađi recepte|Tarifleri bul|Rezepte finden
+Retailer-indexed grocery prices. Compare same-category packages and check the original product pages.|Indeksirane cijene namirnica. Poredite pakovanja iste kategorije i provjerite izvorne stranice.|İndekslenmiş market fiyatları. Aynı kategorideki paketleri karşılaştırın ve ürün sayfalarını kontrol edin.|Indexierte Lebensmittelpreise. Packungen derselben Kategorie vergleichen und Produktseiten prüfen.
+Search groceries|Pretraži namirnice|Market ürünlerini ara|Lebensmittel suchen
+Save private grocery price|Sačuvaj privatnu cijenu namirnice|Özel market fiyatını kaydet|Privaten Lebensmittelpreis speichern
+Compare label|Uporedi deklaraciju|Etiketi karşılaştır|Etikett vergleichen
+Source ↗|Izvor ↗|Kaynak ↗|Quelle ↗
+Compare whole-pack purchases, usable quantity, and quoted shipping. Not a serving or dosage calculator.|Uporedite cijela pakovanja, korisnu količinu i ponuđenu dostavu. Nije kalkulator doziranja.|Tam paketleri, kullanılabilir miktarı ve teklif edilen kargoyu karşılaştırın. Porsiyon veya doz hesaplayıcısı değildir.|Ganze Packungen, nutzbare Menge und angebotene Versandkosten vergleichen. Kein Portions- oder Dosierungsrechner.
+Product A|Proizvod A|Ürün A|Produkt A
+Product B|Proizvod B|Ürün B|Produkt B
+Product B (optional)|Proizvod B (opcionalno)|Ürün B (isteğe bağlı)|Produkt B (optional)
+Required usable quantity|Potrebna korisna količina|Gerekli kullanılabilir miktar|Benötigte nutzbare Menge
+Grocery preparation loss (%)|Gubitak pri pripremi namirnice (%)|Hazırlık kaybı (%)|Lebensmittel-Zubereitungsverlust (%)
+Shipping A (leave blank if unknown)|Dostava A (prazno ako nepoznato)|Kargo A (bilinmiyorsa boş bırakın)|Versand A (leer falls unbekannt)
+Shipping B (leave blank if unknown)|Dostava B (prazno ako nepoznato)|Kargo B (bilinmiyorsa boş bırakın)|Versand B (leer falls unbekannt)
+Compare purchases|Uporedi kupovine|Alımları karşılaştır|Einkäufe vergleichen
+Basket lines (ingredient · quantity · unit)|Stavke korpe (sastojak · količina · jedinica)|Sepet satırları (malzeme · miktar · birim)|Warenkorbzeilen (Zutat · Menge · Einheit)
+Compare basket|Uporedi korpu|Sepeti karşılaştır|Warenkorb vergleichen
+Across retailers|Kod više trgovaca|Farklı satıcılar|Händlerübergreifend
+Complete basket|Potpuna korpa|Tam sepet|Vollständiger Warenkorb
+No verified matching package|Nema potvrđenog pakovanja|Doğrulanmış eşleşen paket yok|Keine belegte passende Packung
+Keep product-level certificate evidence privately. An ingredient list or a seller’s claim alone does not verify halal status.|Sačuvajte dokaze za pojedinačni proizvod privatno. Lista sastojaka ili tvrdnja prodavača nije potvrda halal statusa.|Ürün sertifika kanıtlarını özel saklayın. İçerik listesi veya satıcı beyanı tek başına helal durumunu doğrulamaz.|Produktbezogene Zertifikatsnachweise privat speichern. Zutatenliste oder Händlerangabe allein bestätigt keinen Halal-Status.
+Exact product name|Tačan naziv proizvoda|Tam ürün adı|Exakter Produktname
+Brand / manufacturer|Marka / proizvođač|Marka / üretici|Marke / Hersteller
+Certifier|Certifikacijsko tijelo|Belgelendirme kuruluşu|Zertifizierungsstelle
+Certificate ID|Broj certifikata|Sertifika kimliği|Zertifikatsnummer
+Scope (product / site / market)|Obuhvat (proizvod / lokacija / tržište)|Kapsam (ürün / tesis / pazar)|Geltungsbereich (Produkt / Standort / Markt)
+Certificate expiry|Istek certifikata|Sertifika son tarihi|Zertifikatsablauf
+Evidence status|Status dokaza|Kanıt durumu|Nachweisstatus
+Evidence recorded|Dokaz evidentiran|Kanıt kaydedildi|Nachweis erfasst
+User checked certificate|Korisnik provjerio certifikat|Kullanıcı sertifikayı kontrol etti|Nutzer hat Zertifikat geprüft
+Concern|Zabrinutost|Şüphe|Bedenken
+Save evidence|Sačuvaj dokaz|Kanıtı kaydet|Nachweis speichern
+Private evidence records|Privatna evidencija dokaza|Özel kanıt kayıtları|Private Nachweise
+Expired evidence|Istekli dokaz|Süresi dolmuş kanıt|Abgelaufener Nachweis
+Compare factual label and testing evidence, not health scores or unsupported superiority claims.|Uporedite deklaracije i dokaze testiranja, ne zdravstvene ocjene ili nepotvrđene tvrdnje.|Sağlık puanları değil, etiket ve test kanıtlarını karşılaştırın.|Etiketten und Prüfnachweise statt Gesundheitsbewertungen oder unbelegter Überlegenheitsbehauptungen vergleichen.
+Ingredients as on label|Sastojci s deklaracije|Etiketteki içerikler|Zutaten laut Etikett
+Allergens as on label|Alergeni s deklaracije|Etiketteki alerjenler|Allergene laut Etikett
+Certification / testing evidence|Dokazi certifikacije / testiranja|Sertifika / test kanıtı|Zertifizierungs- / Prüfnachweis
+Save label record|Sačuvaj deklaraciju|Etiket kaydını sakla|Etikett speichern
+Compare evidence|Uporedi dokaze|Kanıtları karşılaştır|Nachweise vergleichen
+Private label records|Privatne deklaracije|Özel etiket kayıtları|Private Etikettendaten
+Find recipes by preference, recency and category. Personal versions stay in your workspace.|Pronađite recepte prema ukusu, nedavnom pregledu i kategoriji. Lične verzije ostaju privatne.|Tercihe, yakın zamana ve kategoriye göre tarif bulun. Kişisel sürümler çalışma alanınızda kalır.|Rezepte nach Geschmack, Aktualität und Kategorie finden. Persönliche Versionen bleiben privat.
+Personal taste|Lični ukus|Kişisel damak tadı|Persönlicher Geschmack
+Recently viewed|Nedavno pregledano|Son görüntülenenler|Kürzlich angesehen
+Apply avoid preferences|Primijeni izbjegavanje sastojaka|Kaçınma tercihlerini uygula|Vermeidungspräferenzen anwenden
+Refresh feed|Osvježi prikaz|Akışı yenile|Feed aktualisieren
+Previous page|Prethodna stranica|Önceki sayfa|Vorherige Seite
+Next page|Sljedeća stranica|Sonraki sayfa|Nächste Seite
+Build a conservative sequential schedule for up to three recipes using durations you enter.|Napravite redoslijed za najviše tri recepta prema vlastitim procjenama vremena.|Girdiğiniz sürelerle en fazla üç tarif için sıralı plan oluşturun.|Konservativen Ablauf für bis zu drei Rezepte mit eigenen Zeitangaben erstellen.
+Start time|Vrijeme početka|Başlangıç saati|Startzeit
+Prep minutes|Minute pripreme|Hazırlık dakikaları|Vorbereitungsminuten
+Cook minutes|Minute kuhanja|Pişirme dakikaları|Kochminuten
+Rest / finish minutes|Minute odmora / završetka|Dinlenme / bitirme dakikaları|Ruhe- / Abschlussminuten
+Build timeline|Napravi raspored|Zaman çizelgesi oluştur|Zeitplan erstellen
+Batch timeline|Raspored kuhanja|Toplu pişirme zaman çizelgesi|Kochzeitplan
+Trace saved personal variants from their recorded base recipe.|Pratite lične verzije od osnovnog recepta.|Kişisel sürümleri temel tariften izleyin.|Persönliche Varianten vom Basisrezept aus verfolgen.
+Show remix tree|Prikaži stablo verzija|Sürüm ağacını göster|Variantenbaum anzeigen
+All saved versions|Sve sačuvane verzije|Tüm kayıtlı sürümler|Alle gespeicherten Versionen
+View branch|Prikaži granu|Dalı görüntüle|Zweig anzeigen
+Save ingredients and categories you enjoy. Preferences influence the discovery feed only.|Sačuvajte omiljene sastojke i kategorije. Preferencije utiču samo na otkrivanje.|Sevdiğiniz malzeme ve kategorileri kaydedin. Tercihler yalnız keşfi etkiler.|Bevorzugte Zutaten und Kategorien speichern. Präferenzen beeinflussen nur den Entdeckungsfeed.
+Preferred categories|Omiljene kategorije|Tercih edilen kategoriler|Bevorzugte Kategorien
+Favorite ingredients|Omiljeni sastojci|Sevilen malzemeler|Lieblingszutaten
+Ingredients you prefer to avoid|Sastojci koje želite izbjeći|Kaçınmayı tercih ettiğiniz malzemeler|Zutaten, die du lieber vermeidest
+Save taste profile|Sačuvaj profil ukusa|Damak tadı profilini kaydet|Geschmacksprofil speichern
+Open discovery feed|Otvori otkrivanje recepata|Keşif akışını aç|Entdeckungsfeed öffnen
+Derived from your saved records, not estimated nutrition or spending.|Izvedeno iz sačuvanih zapisa, ne procijenjene prehrane ili potrošnje.|Kayıtlarınızdan türetilir, tahmini beslenme veya harcama değildir.|Aus gespeicherten Daten, nicht geschätzter Ernährung oder Ausgaben.
+Journal entries|Unosi dnevnika|Günlük kayıtları|Tagebucheinträge
+Average rating|Prosječna ocjena|Ortalama puan|Durchschnittsbewertung
+Private versions|Privatne verzije|Özel sürümler|Private Versionen
+Planned meals|Planirani obroci|Planlanan öğünler|Geplante Mahlzeiten
+Inventory entries|Stavke zaliha|Envanter kayıtları|Bestandseinträge
+Most logged recipes|Najčešće zabilježeni recepti|En çok kaydedilen tarifler|Am häufigsten protokollierte Rezepte
+Your workspace at a glance.|Vaš radni prostor na jednom mjestu.|Çalışma alanınız bir bakışta.|Dein Arbeitsbereich auf einen Blick.
+Pantry items|Namirnice u ostavi|Kiler ürünleri|Vorratsartikel
+Inventory items|Stavke zaliha|Envanter ürünleri|Bestandsartikel
+Private recipes|Privatni recepti|Özel tarifler|Private Rezepte
+Upcoming meals|Predstojeći obroci|Yaklaşan öğünler|Anstehende Mahlzeiten
+Expiry dates within 7 days|Rokovi trajanja u narednih 7 dana|7 gün içinde son kullanma tarihleri|Ablaufdaten innerhalb von 7 Tagen
+No upcoming meals.|Nema predstojećih obroka.|Yaklaşan öğün yok.|Keine anstehenden Mahlzeiten.
+No upcoming recorded expiry dates.|Nema zabilježenih predstojećih rokova.|Yaklaşan kayıtlı son kullanma tarihi yok.|Keine anstehenden erfassten Ablaufdaten.
+Bulk quantities up to 5 kg|Veće količine do 5 kg|5 kg'a kadar toplu miktarlar|Großmengen bis 5 kg
 All listings|Sve ponude|Tüm ilanlar|Alle Angebote
 Bulk quantity comparison|Poređenje većih količina|Toplu miktar karşılaştırması|Großmengenvergleich
 Quantity unit|Jedinica količine|Miktar birimi|Mengeneinheit
